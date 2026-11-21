@@ -1,0 +1,18 @@
+{
+  "0": "Installer",
+  "1": "UtilisateurController.php",
+  "2": "composer.json",
+  "3": "Illuminate\\Database\\Schema\\Blueprint",
+  "4": "Role",
+  "5": "UtilisateurTest",
+  "6": "StoreUtilisateurRequest",
+  "7": "User",
+  "8": "composer-setup.php",
+  "9": "app.php",
+  "10": "config",
+  "11": "sanctum.php",
+  "12": "artisan",
+  "13": "packages.php",
+  "14": "services.php",
+  "15": "web.php"
+}
