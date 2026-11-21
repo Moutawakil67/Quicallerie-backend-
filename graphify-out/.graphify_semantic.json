@@ -1,0 +1,1227 @@
+{
+  "nodes": [
+    {
+      "id": "project:quicallerie-backend",
+      "type": "project",
+      "label": "Quicallerie Backend",
+      "source_location": "README.md",
+      "description": "Projet de gestion de stock - backend Laravel pour quincaillerie"
+    },
+    {
+      "id": "phase:phase1-auth",
+      "type": "phase",
+      "label": "Phase 1 - Authentification et Gestion des Rôles",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Phase 1 du backend : connexion, rôles, permissions, agences, utilisateurs (Laravel 11/12)"
+    },
+    {
+      "id": "framework:laravel",
+      "type": "framework",
+      "label": "Laravel 11/12",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Framework PHP utilisé - structure bootstrap/app.php, Sanctum pour API tokens"
+    },
+    {
+      "id": "package:laravel-sanctum",
+      "type": "package",
+      "label": "laravel/sanctum",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Package d'authentification API par tokens (personal_access_tokens)"
+    },
+    {
+      "id": "database:mysql-postgresql",
+      "type": "database",
+      "label": "MySQL / PostgreSQL",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Base de données supportée"
+    },
+    {
+      "id": "migration:roles",
+      "type": "migration",
+      "label": "create_roles_table",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Table roles - code unique (ADMIN, CAISSIER, MAGASINIER), libellé, description"
+    },
+    {
+      "id": "migration:permissions",
+      "type": "migration",
+      "label": "create_permissions_table",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Table permissions - code unique (ex: utilisateurs.gerer), libellé, description"
+    },
+    {
+      "id": "migration:role_permission",
+      "type": "migration",
+      "label": "create_role_permission_table",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Table pivot role_permission - clés étrangères vers roles et permissions, clé primaire composée"
+    },
+    {
+      "id": "migration:agences",
+      "type": "migration",
+      "label": "create_agences_table",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Table agences - nom unique, adresse, téléphone, actif (jamais supprimée - R8)"
+    },
+    {
+      "id": "migration:users",
+      "type": "migration",
+      "label": "create_users_table",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Table users - nom, email unique, password hashé, role_id (obligatoire - R2), agence_id (nullable), actif (défaut true - R1/R8), derniere_connexion"
+    },
+    {
+      "id": "model:role",
+      "type": "model",
+      "label": "Role Model",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Modèle Role - constants ADMIN, CAISSIER, MAGASINIER, relations permissions (BelongsToMany), users (HasMany)"
+    },
+    {
+      "id": "model:permission",
+      "type": "model",
+      "label": "Permission Model",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Modèle Permission - relation roles (BelongsToMany via role_permission)"
+    },
+    {
+      "id": "model:agence",
+      "type": "model",
+      "label": "Agence Model",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Modèle Agence - fillable nom, adresse, telephone, actif, scopeActive, relation users (HasMany)"
+    },
+    {
+      "id": "model:user",
+      "type": "model",
+      "label": "User Model",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Modèle User - extends Authenticatable, uses HasApiTokens, Notifiable, casts password hashed, relations role, agence, méthodes estAdmin(), hasPermission(), permissionCodes(), scopeActif"
+    },
+    {
+      "id": "trait:filtre_par_agence",
+      "type": "trait",
+      "label": "FiltreParAgence Trait",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Trait réutilisable pour scopeDansPerimetre - limite requêtes à l'agence de l'utilisateur (R3), admin voit tout"
+    },
+    {
+      "id": "middleware:ensure_compte_actif",
+      "type": "middleware",
+      "label": "EnsureCompteActif Middleware",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Middleware bloquant token si compte désactivé après connexion (R1), supprime token courant"
+    },
+    {
+      "id": "middleware:check_permission",
+      "type": "middleware",
+      "label": "CheckPermission Middleware",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Middleware vérifiant permission via code (ex: permission:utilisateurs.gerer), retourne 403 si refus"
+    },
+    {
+      "id": "request:login_request",
+      "type": "request",
+      "label": "LoginRequest",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Validation login - email required, password required"
+    },
+    {
+      "id": "request:store_utilisateur_request",
+      "type": "request",
+      "label": "StoreUtilisateurRequest",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Validation création utilisateur - nom, email unique, password min 8, role_id exists, agence_id nullable exists, validation après: caissier/magasinier requièrent agence_id"
+    },
+    {
+      "id": "request:update_utilisateur_request",
+      "type": "request",
+      "label": "UpdateUtilisateurRequest",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Validation modification utilisateur - nom, email unique ignore self, password nullable min 8, role_id, agence_id, validation: agence requise pour rôles non-admin"
+    },
+    {
+      "id": "resource:user_resource",
+      "type": "resource",
+      "label": "UserResource",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Resource API User - expose id, nom, email, actif, derniere_connexion, role (code, libelle), agence (id, nom) - jamais password ni token"
+    },
+    {
+      "id": "controller:auth_controller",
+      "type": "controller",
+      "label": "AuthController",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Contrôleur authentification - login (vérifie email/password, R1 compte actif, maj derniere_connexion, crée token, renvoie user+permissions), logout (révoque token courant), me (profil + permissions)"
+    },
+    {
+      "id": "controller:utilisateur_controller",
+      "type": "controller",
+      "label": "UtilisateurController",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Contrôleur gestion utilisateurs (ADMIN only) - index (pagination, filtres agence_id/role), store (création), show (détail), update (modification, password vide=inchangé), activation (toggle actif, révoque tokens si désactivé, garde-fou: au moins 1 admin actif)"
+    },
+    {
+      "id": "route:api_auth_login",
+      "type": "route",
+      "label": "POST /api/auth/login",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Endpoint public - throttle 5/min, renvoie token + user + permissions"
+    },
+    {
+      "id": "route:api_auth_logout",
+      "type": "route",
+      "label": "POST /api/auth/logout",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Endpoint authentifié - révoque token courant, permission auth.connexion"
+    },
+    {
+      "id": "route:api_auth_me",
+      "type": "route",
+      "label": "GET /api/auth/me",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Endpoint authentifié - profil user + permissions, permission auth.connexion"
+    },
+    {
+      "id": "route:api_utilisateurs_index",
+      "type": "route",
+      "label": "GET /api/utilisateurs",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Endpoint ADMIN - liste paginée utilisateurs, filtres agence_id, role, permission utilisateurs.gerer"
+    },
+    {
+      "id": "route:api_utilisateurs_store",
+      "type": "route",
+      "label": "POST /api/utilisateurs",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Endpoint ADMIN - création utilisateur, permission utilisateurs.gerer"
+    },
+    {
+      "id": "route:api_utilisateurs_show",
+      "type": "route",
+      "label": "GET /api/utilisateurs/{id}",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Endpoint ADMIN - détail utilisateur, permission utilisateurs.gerer"
+    },
+    {
+      "id": "route:api_utilisateurs_update",
+      "type": "route",
+      "label": "PUT /api/utilisateurs/{id}",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Endpoint ADMIN - modification utilisateur, permission utilisateurs.gerer"
+    },
+    {
+      "id": "route:api_utilisateurs_activation",
+      "type": "route",
+      "label": "PATCH /api/utilisateurs/{id}/activation",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Endpoint ADMIN - activer/désactiver utilisateur (R8 logique), permission utilisateurs.gerer"
+    },
+    {
+      "id": "permission:auth_connexion",
+      "type": "permission",
+      "label": "auth.connexion",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Se connecter, se déconnecter, voir son profil - tous rôles"
+    },
+    {
+      "id": "permission:utilisateurs_gerer",
+      "type": "permission",
+      "label": "utilisateurs.gerer",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Créer, modifier, désactiver comptes employés - ADMIN only"
+    },
+    {
+      "id": "permission:agences_gerer",
+      "type": "permission",
+      "label": "agences.gerer",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Créer et modifier les agences - ADMIN only"
+    },
+    {
+      "id": "permission:categories_gerer",
+      "type": "permission",
+      "label": "categories.gerer",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Créer et modifier les catégories - ADMIN only"
+    },
+    {
+      "id": "permission:produits_consulter",
+      "type": "permission",
+      "label": "produits.consulter",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Voir catalogue et prix - ADMIN, CAISSIER, MAGASINIER"
+    },
+    {
+      "id": "permission:produits_gerer",
+      "type": "permission",
+      "label": "produits.gerer",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Créer, modifier, désactiver produit - ADMIN only"
+    },
+    {
+      "id": "permission:stock_consulter",
+      "type": "permission",
+      "label": "stock.consulter",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Voir quantités et alertes stock bas - ADMIN, CAISSIER, MAGASINIER"
+    },
+    {
+      "id": "permission:stock_mouvement",
+      "type": "permission",
+      "label": "stock.mouvement",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Enregistrer entrées/sorties stock - ADMIN, MAGASINIER"
+    },
+    {
+      "id": "permission:ventes_creer",
+      "type": "permission",
+      "label": "ventes.creer",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Enregistrer vente comptant - ADMIN, CAISSIER"
+    },
+    {
+      "id": "permission:ventes_consulter",
+      "type": "permission",
+      "label": "ventes.consulter",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Lister et voir ventes - ADMIN, CAISSIER"
+    },
+    {
+      "id": "permission:tableau_de_bord_global",
+      "type": "permission",
+      "label": "tableau_de_bord.global",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Indicateurs toutes agences - ADMIN only"
+    },
+    {
+      "id": "permission:tableau_de_bord_agence",
+      "type": "permission",
+      "label": "tableau_de_bord.agence",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Indicateurs son agence - ADMIN, CAISSIER, MAGASINIER (à confirmer pour magasinier)"
+    },
+    {
+      "id": "role:admin",
+      "type": "role",
+      "label": "Role ADMIN",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Administrateur (patron/gérant) - accès toutes agences, toutes permissions"
+    },
+    {
+      "id": "role:caissier",
+      "type": "role",
+      "label": "Role CAISSIER",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Caissier - ventes et consultation, limité à son agence"
+    },
+    {
+      "id": "role:magasinier",
+      "type": "role",
+      "label": "Role MAGASINIER",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Magasinier - stock, limité à son agence, tableau_de_bord.agence à confirmer"
+    },
+    {
+      "id": "seeder:permission_seeder",
+      "type": "seeder",
+      "label": "PermissionSeeder",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Seed 12 permissions de la matrice MCD section 4"
+    },
+    {
+      "id": "seeder:role_seeder",
+      "type": "seeder",
+      "label": "RoleSeeder",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Seed 3 rôles : ADMIN, CAISSIER, MAGASINIER"
+    },
+    {
+      "id": "seeder:role_permission_seeder",
+      "type": "seeder",
+      "label": "RolePermissionSeeder",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Seed matrice droits rôle-permission (sync à chaque exécution)"
+    },
+    {
+      "id": "seeder:agence_seeder",
+      "type": "seeder",
+      "label": "AgenceSeeder",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Seed agence principale (Cotonou, actif)"
+    },
+    {
+      "id": "seeder:admin_seeder",
+      "type": "seeder",
+      "label": "AdminSeeder",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Seed admin depuis .env ADMIN_EMAIL/ADMIN_PASSWORD, sans agence"
+    },
+    {
+      "id": "seeder:database_seeder",
+      "type": "seeder",
+      "label": "DatabaseSeeder",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Ordre seeders: Permission, Role, RolePermission, Agence, Admin"
+    },
+    {
+      "id": "test:auth_test",
+      "type": "test",
+      "label": "AuthTest",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Tests Feature: connexion OK token+permissions, mauvais password 422, compte désactivé 403, logout révoque token, désactivation bloque token existant"
+    },
+    {
+      "id": "test:utilisateur_test",
+      "type": "test",
+      "label": "UtilisateurTest",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Tests Feature: caissier ne peut pas lister users (403), magasinier ne peut pas créer user (403), admin crée caissier avec agence, caissier sans agence refusé (422), admin ne peut pas se désactiver lui-même (422), désactivation révoque sessions utilisateur"
+    },
+    {
+      "id": "rule:R1_compte_actif",
+      "type": "rule",
+      "label": "R1 - Compte Actif",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Compte désactivé refusé à la connexion et bloque token existant (EnsureCompteActif middleware)"
+    },
+    {
+      "id": "rule:R2_role_obligatoire",
+      "type": "rule",
+      "label": "R2 - Rôle Obligatoire",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Chaque utilisateur doit avoir un rôle (FK role_id constrained restrictOnDelete)"
+    },
+    {
+      "id": "rule:R3_perimetre_agence",
+      "type": "rule",
+      "label": "R3 - Périmètre Agence",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Utilisateur non-admin voit seulement données de son agence (FiltreParAgence trait)"
+    },
+    {
+      "id": "rule:R8_desactivation_logique",
+      "type": "rule",
+      "label": "R8 - Désactivation Logique",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Jamais de suppression - désactivation logique (actif=false), agences jamais supprimées"
+    },
+    {
+      "id": "env:admin_credentials",
+      "type": "config",
+      "label": "Admin Credentials (.env)",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "ADMIN_EMAIL=admin@quincaillerie.local, ADMIN_PASSWORD=ChangeMe-2026!"
+    },
+    {
+      "id": "command:migrate_fresh_seed",
+      "type": "command",
+      "label": "php artisan migrate:fresh --seed",
+      "source_location": "info/quincaillerie-phase1-auth-backend.md",
+      "description": "Commande pour réinitialiser DB et peupler avec seeders"
+    }
+  ],
+  "edges": [
+    {
+      "source": "project:quicallerie-backend",
+      "target": "phase:phase1-auth",
+      "relation": "contains",
+      "confidence": 1.0,
+      "source_location": "README.md → info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "framework:laravel",
+      "relation": "uses",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "framework:laravel",
+      "target": "package:laravel-sanctum",
+      "relation": "requires",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "database:mysql-postgresql",
+      "relation": "uses",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "migration:roles",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "migration:permissions",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "migration:role_permission",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "migration:agences",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "migration:users",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "migration:roles",
+      "target": "model:role",
+      "relation": "maps_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "migration:permissions",
+      "target": "model:permission",
+      "relation": "maps_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "migration:agences",
+      "target": "model:agence",
+      "relation": "maps_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "migration:users",
+      "target": "model:user",
+      "relation": "maps_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "model:role",
+      "target": "model:permission",
+      "relation": "belongs_to_many",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "model:role",
+      "target": "model:user",
+      "relation": "has_many",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "model:agence",
+      "target": "model:user",
+      "relation": "has_many",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "model:user",
+      "target": "model:role",
+      "relation": "belongs_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "model:user",
+      "target": "model:agence",
+      "relation": "belongs_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "model:user",
+      "target": "trait:filtre_par_agence",
+      "relation": "uses_trait",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "middleware:ensure_compte_actif",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "middleware:check_permission",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "middleware:ensure_compte_actif",
+      "target": "rule:R1_compte_actif",
+      "relation": "implements",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "middleware:check_permission",
+      "target": "model:user",
+      "relation": "uses_method",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "request:login_request",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "request:store_utilisateur_request",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "request:update_utilisateur_request",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "resource:user_resource",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "controller:auth_controller",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "controller:utilisateur_controller",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "controller:auth_controller",
+      "target": "request:login_request",
+      "relation": "uses",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "controller:auth_controller",
+      "target": "resource:user_resource",
+      "relation": "returns",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "controller:auth_controller",
+      "target": "model:user",
+      "relation": "uses",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "controller:utilisateur_controller",
+      "target": "request:store_utilisateur_request",
+      "relation": "uses",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "controller:utilisateur_controller",
+      "target": "request:update_utilisateur_request",
+      "relation": "uses",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "controller:utilisateur_controller",
+      "target": "resource:user_resource",
+      "relation": "returns",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "controller:utilisateur_controller",
+      "target": "model:user",
+      "relation": "uses",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "controller:utilisateur_controller",
+      "target": "model:role",
+      "relation": "uses",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "route:api_auth_login",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "route:api_auth_logout",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "route:api_auth_me",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "route:api_utilisateurs_index",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "route:api_utilisateurs_store",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "route:api_utilisateurs_show",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "route:api_utilisateurs_update",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "route:api_utilisateurs_activation",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_auth_login",
+      "target": "controller:auth_controller",
+      "relation": "maps_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_auth_logout",
+      "target": "controller:auth_controller",
+      "relation": "maps_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_auth_me",
+      "target": "controller:auth_controller",
+      "relation": "maps_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_utilisateurs_index",
+      "target": "controller:utilisateur_controller",
+      "relation": "maps_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_utilisateurs_store",
+      "target": "controller:utilisateur_controller",
+      "relation": "maps_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_utilisateurs_show",
+      "target": "controller:utilisateur_controller",
+      "relation": "maps_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_utilisateurs_update",
+      "target": "controller:utilisateur_controller",
+      "relation": "maps_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_utilisateurs_activation",
+      "target": "controller:utilisateur_controller",
+      "relation": "maps_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_auth_login",
+      "target": "permission:auth_connexion",
+      "relation": "requires_permission",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_auth_logout",
+      "target": "permission:auth_connexion",
+      "relation": "requires_permission",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_auth_me",
+      "target": "permission:auth_connexion",
+      "relation": "requires_permission",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_utilisateurs_index",
+      "target": "permission:utilisateurs_gerer",
+      "relation": "requires_permission",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_utilisateurs_store",
+      "target": "permission:utilisateurs_gerer",
+      "relation": "requires_permission",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_utilisateurs_show",
+      "target": "permission:utilisateurs_gerer",
+      "relation": "requires_permission",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_utilisateurs_update",
+      "target": "permission:utilisateurs_gerer",
+      "relation": "requires_permission",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "route:api_utilisateurs_activation",
+      "target": "permission:utilisateurs_gerer",
+      "relation": "requires_permission",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:auth_connexion",
+      "target": "role:admin",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:auth_connexion",
+      "target": "role:caissier",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:auth_connexion",
+      "target": "role:magasinier",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:utilisateurs_gerer",
+      "target": "role:admin",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:agences_gerer",
+      "target": "role:admin",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:categories_gerer",
+      "target": "role:admin",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:produits_consulter",
+      "target": "role:admin",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:produits_consulter",
+      "target": "role:caissier",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:produits_consulter",
+      "target": "role:magasinier",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:produits_gerer",
+      "target": "role:admin",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:stock_consulter",
+      "target": "role:admin",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:stock_consulter",
+      "target": "role:caissier",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:stock_consulter",
+      "target": "role:magasinier",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:stock_mouvement",
+      "target": "role:admin",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:stock_mouvement",
+      "target": "role:magasinier",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:ventes_creer",
+      "target": "role:admin",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:ventes_creer",
+      "target": "role:caissier",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:ventes_consulter",
+      "target": "role:admin",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:ventes_consulter",
+      "target": "role:caissier",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:tableau_de_bord_global",
+      "target": "role:admin",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:tableau_de_bord_agence",
+      "target": "role:admin",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:tableau_de_bord_agence",
+      "target": "role:caissier",
+      "relation": "assigned_to",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "permission:tableau_de_bord_agence",
+      "target": "role:magasinier",
+      "relation": "assigned_to",
+      "confidence": 0.8,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "role:admin",
+      "target": "model:role",
+      "relation": "is_instance_of",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "role:caissier",
+      "target": "model:role",
+      "relation": "is_instance_of",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "role:magasinier",
+      "target": "model:role",
+      "relation": "is_instance_of",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "seeder:permission_seeder",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "seeder:role_seeder",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "seeder:role_permission_seeder",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "seeder:agence_seeder",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "seeder:admin_seeder",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "seeder:database_seeder",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "seeder:database_seeder",
+      "target": "seeder:permission_seeder",
+      "relation": "calls",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "seeder:database_seeder",
+      "target": "seeder:role_seeder",
+      "relation": "calls",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "seeder:database_seeder",
+      "target": "seeder:role_permission_seeder",
+      "relation": "calls",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "seeder:database_seeder",
+      "target": "seeder:agence_seeder",
+      "relation": "calls",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "seeder:database_seeder",
+      "target": "seeder:admin_seeder",
+      "relation": "calls",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "test:auth_test",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "test:utilisateur_test",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "test:auth_test",
+      "target": "controller:auth_controller",
+      "relation": "tests",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "test:utilisateur_test",
+      "target": "controller:utilisateur_controller",
+      "relation": "tests",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "rule:R1_compte_actif",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "rule:R2_role_obligatoire",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "rule:R3_perimetre_agence",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "rule:R8_desactivation_logique",
+      "relation": "defines",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "model:user",
+      "target": "rule:R1_compte_actif",
+      "relation": "enforces",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "migration:users",
+      "target": "rule:R2_role_obligatoire",
+      "relation": "enforces",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "trait:filtre_par_agence",
+      "target": "rule:R3_perimetre_agence",
+      "relation": "implements",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "migration:agences",
+      "target": "rule:R8_desactivation_logique",
+      "relation": "enforces",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "migration:users",
+      "target": "rule:R8_desactivation_logique",
+      "relation": "enforces",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "env:admin_credentials",
+      "relation": "configures",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "seeder:admin_seeder",
+      "target": "env:admin_credentials",
+      "relation": "reads",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    },
+    {
+      "source": "phase:phase1-auth",
+      "target": "command:migrate_fresh_seed",
+      "relation": "uses_command",
+      "confidence": 1.0,
+      "source_location": "info/quincaillerie-phase1-auth-backend.md"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 15000,
+  "output_tokens": 15000
+}
