@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Mail\CompteCreeMail;
 use App\Models\Agence;
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class UtilisateurTest extends TestCase
@@ -53,6 +55,7 @@ class UtilisateurTest extends TestCase
 
     public function test_admin_cree_un_caissier_rattache_a_une_agence(): void
     {
+        Mail::fake();
         $token = $this->admin->createToken('api')->plainTextToken;
 
         $response = $this->withToken($token)->postJson('/api/utilisateurs', [
@@ -68,6 +71,8 @@ class UtilisateurTest extends TestCase
             ->assertJsonPath('data.nom', 'Nouveau Caissier')
             ->assertJsonPath('data.email', 'caissier@example.com')
             ->assertJsonPath('data.role.code', Role::CAISSIER);
+
+        Mail::assertSent(CompteCreeMail::class, fn (CompteCreeMail $mail) => $mail->hasTo('caissier@example.com'));
 
         $this->assertDatabaseHas('journal_actions', [
             'action' => 'utilisateur.creer',

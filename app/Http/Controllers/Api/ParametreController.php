@@ -40,4 +40,34 @@ class ParametreController extends Controller
 
         return response()->json(['data' => $parametre->fresh()]);
     }
+
+    public function updateBulk(Request $request): JsonResponse
+    {
+        $mapping = [
+            'plafondRemiseCaissier' => 'remise.plafond.CAISSIER',
+            'plafondRemiseResponsable' => 'remise.plafond.RESPONSABLE',
+            'plafondRemiseAdmin' => 'remise.plafond.ADMIN',
+            'dureeReservationJours' => 'reservation.duree_jours',
+            'tvaTaux' => 'tva.taux',
+        ];
+
+        DB::transaction(function () use ($request, $mapping) {
+            foreach ($request->all() as $key => $value) {
+                $cle = $mapping[$key] ?? $key;
+                $param = Parametre::where('cle', $cle)->first();
+                if ($param && $value !== null) {
+                    $param->update([
+                        'valeur' => (string) $value,
+                        'modifie_par_user_id' => $request->user()->id,
+                    ]);
+                    JournalService::enregistrer('parametre.modifier', 'parametres', $param->id, [
+                        'cle' => $cle,
+                        'nouveau' => (string) $value,
+                    ]);
+                }
+            }
+        });
+
+        return response()->json(['data' => Parametre::orderBy('cle')->get()]);
+    }
 }

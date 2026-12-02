@@ -30,10 +30,13 @@ use Illuminate\Support\Facades\Route;
 
 $registerApiRoutes = function () {
     Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 
     Route::middleware(['auth:sanctum', 'compte.actif'])->group(function () {
         Route::post('/auth/logout', [AuthController::class, 'logout']);
+        Route::post('/logout', [AuthController::class, 'logout']);
         Route::get('/auth/me', [AuthController::class, 'me']);
+        Route::get('/me', [AuthController::class, 'me']);
 
         // Utilisateurs (/utilisateurs et alias /users)
         foreach (['utilisateurs', 'users'] as $prefix) {
@@ -44,6 +47,7 @@ $registerApiRoutes = function () {
                 Route::put('/{utilisateur}', [UtilisateurController::class, 'update'])->middleware('permission:utilisateurs.gerer');
                 Route::patch('/{utilisateur}/activation', [UtilisateurController::class, 'activation'])->middleware('permission:utilisateurs.gerer');
                 Route::patch('/{utilisateur}/desactiver', [UtilisateurController::class, 'activation'])->middleware('permission:utilisateurs.gerer');
+                Route::patch('/{utilisateur}/toggle', [UtilisateurController::class, 'activation'])->middleware('permission:utilisateurs.gerer');
                 Route::patch('/{utilisateur}/role', [UtilisateurController::class, 'changerRole'])->middleware('permission:utilisateurs.changer_role');
             });
         }
@@ -55,10 +59,12 @@ $registerApiRoutes = function () {
             Route::get('/{agence}', [AgenceController::class, 'show'])->middleware('permission:agences.lire');
             Route::put('/{agence}', [AgenceController::class, 'update'])->middleware('permission:agences.gerer');
             Route::patch('/{agence}/desactiver', [AgenceController::class, 'desactiver'])->middleware('permission:agences.gerer');
+            Route::patch('/{agence}/toggle', [AgenceController::class, 'desactiver'])->middleware('permission:agences.gerer');
         });
 
         // Paramètres & Journal
         Route::get('/parametres', [ParametreController::class, 'index'])->middleware('permission:parametres.lire');
+        Route::put('/parametres', [ParametreController::class, 'updateBulk'])->middleware('permission:parametres.gerer');
         Route::put('/parametres/{cle}', [ParametreController::class, 'update'])->middleware('permission:parametres.gerer');
         Route::get('/journal-actions', [JournalActionController::class, 'index'])->middleware('permission:journal.lire');
 
@@ -72,13 +78,17 @@ $registerApiRoutes = function () {
         Route::get('/produits/{produit}', [ProduitController::class, 'show'])->middleware('permission:produits.lire');
         Route::put('/produits/{produit}', [ProduitController::class, 'update'])->middleware('permission:produits.modifier');
         Route::patch('/produits/{produit}/desactiver', [ProduitController::class, 'desactiver'])->middleware('permission:produits.desactiver');
+        Route::patch('/produits/{produit}/toggle', [ProduitController::class, 'desactiver'])->middleware('permission:produits.desactiver');
 
-        // Stocks & Mouvements
+        // Stocks & Mouvements (alias /stock/* pour le front)
         Route::get('/stocks', [StockController::class, 'index'])->middleware('permission:stock.lire');
         Route::get('/stocks/alertes', [StockController::class, 'alertes'])->middleware('permission:stock.lire');
+        Route::get('/stock/alertes', [StockController::class, 'alertes'])->middleware('permission:stock.lire');
         Route::get('/stocks/ruptures', [StockController::class, 'ruptures'])->middleware('permission:stock.lire');
         Route::get('/mouvements-stock', [MouvementStockController::class, 'index'])->middleware('permission:stock.lire');
         Route::post('/mouvements-stock', [MouvementStockController::class, 'store'])->middleware('permission:stock.mouvements');
+        Route::get('/stock/mouvements', [MouvementStockController::class, 'index'])->middleware('permission:stock.lire');
+        Route::post('/stock/mouvements', [MouvementStockController::class, 'store'])->middleware('permission:stock.mouvements');
 
         // Ventes & Paiements
         Route::get('/ventes', [VenteController::class, 'index'])->middleware('permission:ventes.lire');
@@ -96,6 +106,7 @@ $registerApiRoutes = function () {
 
         // Clients & Classement
         Route::get('/clients/classement', [ClientController::class, 'classement'])->middleware('permission:clients.classement');
+        Route::get('/clients/top10', [ClientController::class, 'classement'])->middleware('permission:clients.classement');
         Route::get('/clients', [ClientController::class, 'index'])->middleware('permission:clients.lire');
         Route::post('/clients', [ClientController::class, 'store'])->middleware('permission:clients.creer');
         Route::get('/clients/{client}', [ClientController::class, 'show'])->middleware('permission:clients.lire');
@@ -127,11 +138,14 @@ $registerApiRoutes = function () {
         Route::post('/commandes', [CommandeController::class, 'store'])->middleware('permission:commandes.creer');
         Route::get('/commandes/{commande}', [CommandeController::class, 'show'])->middleware('permission:commandes.lire');
         Route::post('/commandes/{commande}/receptions', [CommandeController::class, 'receptionner'])->middleware('permission:commandes.receptionner');
+        Route::post('/commandes/{commande}/reception', [CommandeController::class, 'receptionner'])->middleware('permission:commandes.receptionner');
 
         // Pertes & Retours
         Route::post('/pertes', [PerteController::class, 'store'])->middleware('permission:stock.pertes');
         Route::get('/retours', [RetourController::class, 'index'])->middleware('permission:retours.lire');
         Route::post('/retours', [RetourController::class, 'store'])->middleware('permission:retours.creer');
+        Route::get('/pertes-retours', [RetourController::class, 'index'])->middleware('permission:retours.lire');
+        Route::post('/pertes-retours', [RetourController::class, 'pertesRetoursStore'])->middleware('permission:stock.pertes');
 
         // Transferts
         Route::get('/transferts', [TransfertController::class, 'index'])->middleware('permission:transferts.lire');
@@ -144,17 +158,22 @@ $registerApiRoutes = function () {
         Route::get('/depenses', [DepenseController::class, 'index'])->middleware('permission:depenses.lire');
         Route::post('/depenses', [DepenseController::class, 'store'])->middleware('permission:depenses.creer');
 
+        Route::get('/clotures/prevision', [ClotureController::class, 'prevision'])->middleware('permission:clotures.lire');
         Route::get('/clotures', [ClotureController::class, 'index'])->middleware('permission:clotures.lire');
         Route::post('/clotures', [ClotureController::class, 'store'])->middleware('permission:clotures.creer');
         Route::get('/clotures/{cloture}', [ClotureController::class, 'show'])->middleware('permission:clotures.lire');
         Route::get('/clotures/{cloture}/pdf', [ClotureController::class, 'pdf'])->middleware('permission:clotures.lire');
 
-        // Livraisons
+        // Livraisons (alias /livraisons pour le front)
         Route::get('/bons-livraison', [BonLivraisonController::class, 'index'])->middleware('permission:livraisons.lire');
         Route::post('/bons-livraison', [BonLivraisonController::class, 'store'])->middleware('permission:livraisons.creer');
         Route::patch('/bons-livraison/{bonLivraison}/statut', [BonLivraisonController::class, 'updateStatut'])->middleware('permission:livraisons.statut');
+        Route::get('/livraisons', [BonLivraisonController::class, 'index'])->middleware('permission:livraisons.lire');
+        Route::post('/livraisons', [BonLivraisonController::class, 'store'])->middleware('permission:livraisons.creer');
+        Route::patch('/livraisons/{bonLivraison}/statut', [BonLivraisonController::class, 'updateStatut'])->middleware('permission:livraisons.statut');
 
         // Tableaux de bord, Documents PDF & Sync
+        Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('permission:dashboard.agence');
         Route::get('/dashboard/direction', [DashboardController::class, 'direction'])->middleware('permission:dashboard.direction');
         Route::get('/dashboard/agence', [DashboardController::class, 'agence'])->middleware('permission:dashboard.agence');
         Route::get('/documents/{type}/{id}', [DocumentController::class, 'show'])->middleware('permission:documents.lire');

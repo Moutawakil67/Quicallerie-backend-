@@ -93,4 +93,15 @@ class AuthTest extends TestCase
             ->assertJsonPath('user.role.code', Role::ADMIN)
             ->assertJsonPath('user.agence_id', null);
     }
+
+    public function test_cors_autorise_le_front_vite(): void
+    {
+        $response = $this->withHeaders([
+            'Origin' => 'http://localhost:5173',
+            'Access-Control-Request-Method' => 'POST',
+        ])->options('/api/v1/auth/login');
+
+        $response->assertStatus(204)
+            ->assertHeader('Access-Control-Allow-Origin', 'http://localhost:5173');
+    }
 }

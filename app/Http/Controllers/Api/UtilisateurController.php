@@ -6,12 +6,16 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreUtilisateurRequest;
 use App\Http\Requests\UpdateUtilisateurRequest;
 use App\Http\Resources\UtilisateurResource;
+use App\Mail\CompteCreeMail;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\JournalService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class UtilisateurController extends Controller
 {
@@ -60,6 +64,12 @@ class UtilisateurController extends Controller
 
             return $user;
         });
+
+        try {
+            Mail::to($user->email)->send(new CompteCreeMail($user));
+        } catch (Throwable $e) {
+            Log::warning('Envoi email création compte échoué : ' . $e->getMessage());
+        }
 
         return response()->json(['data' => new UtilisateurResource($user)], 201);
     }

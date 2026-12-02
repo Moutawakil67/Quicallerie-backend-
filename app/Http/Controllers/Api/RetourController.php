@@ -47,4 +47,28 @@ class RetourController extends Controller
 
         return response()->json(['data' => $retour], 201);
     }
+
+    public function pertesRetoursStore(Request $request): JsonResponse
+    {
+        $type = $request->input('type');
+        if (in_array($type, ['CASSE', 'VOL', 'PEREMPTION', 'AUTRE', 'perte_casse', 'perte_vol', 'perte_peremption'], true)) {
+            $cat = match ($type) {
+                'perte_casse', 'CASSE' => 'CASSE',
+                'perte_vol', 'VOL' => 'VOL',
+                'perte_peremption', 'PEREMPTION' => 'PEREMPTION',
+                default => 'AUTRE',
+            };
+            $mvt = $this->retourService->enregistrerPerte([
+                'produit_id' => $request->input('produit_id', $request->input('produitId')),
+                'agence_id' => $request->input('agence_id', $request->input('agenceId')),
+                'quantite' => $request->input('quantite'),
+                'categorie_motif' => $cat,
+                'motif' => $request->input('motif'),
+            ], $request->user());
+
+            return response()->json(['data' => $mvt], 201);
+        }
+
+        return $this->store($request);
+    }
 }
