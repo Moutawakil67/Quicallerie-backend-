@@ -2,25 +2,35 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Agence extends Model
 {
-    protected $fillable = ['nom', 'adresse', 'telephone', 'actif'];
+    use HasFactory;
 
-    protected function casts(): array
-    {
-        return ['actif' => 'boolean'];
-    }
+    protected $fillable = [
+        'nom',
+        'adresse',
+        'telephone',
+        'actif',
+    ];
 
-    public function users(): HasMany
+    protected $casts = [
+        'actif' => 'boolean',
+    ];
+
+    public function utilisateurs()
     {
         return $this->hasMany(User::class);
     }
 
-    public function scopeActive(Builder $query): Builder
+    public function stocks()
+    {
+        return $this->hasMany(Stock::class);
+    }
+
+    public function scopeActif($query)
     {
         return $query->where('actif', true);
     }

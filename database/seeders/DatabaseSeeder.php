@@ -13,7 +13,9 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             RolePermissionSeeder::class,
             AgenceSeeder::class,
+            CategorieSeeder::class,
             AdminSeeder::class,
+            ParametresSeeder::class,
         ]);
     }
 }

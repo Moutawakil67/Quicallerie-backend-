@@ -10,7 +10,9 @@ class CheckPermission
 {
     public function handle(Request $request, Closure $next, string $permission): Response
     {
-        if (! $request->user()?->hasPermission($permission)) {
+        $user = $request->user();
+
+        if (! $user || ! $user->hasPermission($permission)) {
             return response()->json(['message' => 'Accès refusé.'], 403);
         }
 

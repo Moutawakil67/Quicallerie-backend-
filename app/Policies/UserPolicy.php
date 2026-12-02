@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\User;
+
+class UserPolicy
+{
+    public function viewAny(User $authUser): bool
+    {
+        return $authUser->isAdmin();
+    }
+
+    public function view(User $authUser, User $user): bool
+    {
+        return $authUser->isAdmin() || $authUser->id === $user->id;
+    }
+
+    public function create(User $authUser): bool
+    {
+        return $authUser->isAdmin();
+    }
+
+    public function update(User $authUser, User $user): bool
+    {
+        return $authUser->isAdmin();
+    }
+
+    public function delete(User $authUser, User $user): bool
+    {
+        return $authUser->isAdmin() && $user->id !== $authUser->id;
+    }
+
+    public function restore(User $authUser, User $user): bool
+    {
+        return $authUser->isAdmin();
+    }
+
+    public function forceDelete(User $authUser, User $user): bool
+    {
+        return $authUser->isAdmin();
+    }
+
+    public function updateRole(User $authUser, User $user): bool
+    {
+        return $authUser->isAdmin();
+    }
+
+    public function deactivate(User $authUser, User $user): bool
+    {
+        return $authUser->isAdmin() && $user->id !== $authUser->id;
+    }
+}

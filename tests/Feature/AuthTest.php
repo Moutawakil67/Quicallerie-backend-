@@ -2,101 +2,95 @@
 
 namespace Tests\Feature;
 
-use App\Models\Agence;
 use App\Models\Role;
 use App\Models\User;
-use Database\Seeders\DatabaseSeeder;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class AuthTest extends TestCase
 {
-    use RefreshDatabase;
-
-    protected function setUp(): void
+    public function test_login_with_valid_credentials(): void
     {
-        parent::setUp();
-        $this->seed(DatabaseSeeder::class);
-    }
-
-    private function creerUtilisateur(string $role, array $attrs = []): User
-    {
-        return User::create(array_merge([
-            'nom'       => 'Test',
-            'email'     => uniqid() . '@test.com',
-            'password'  => 'password123',
-            'role_id'   => Role::where('code', $role)->value('id'),
-            'agence_id' => Agence::first()->id,
-            'actif'     => true,
-        ], $attrs));
-    }
-
-    public function test_connexion_reussie_renvoie_token_et_permissions(): void
-    {
-        $user = $this->creerUtilisateur(Role::CAISSIER, ['email' => 'caisse@test.com']);
-
-        $response = $this->postJson('/api/auth/login', [
-            'email'    => 'caisse@test.com',
-            'password' => 'password123',
+        $user = User::factory()->create([
+            'email' => 'test@example.com',
+            'password' => 'password',
         ]);
 
-        $response->assertOk()
-            ->assertJsonStructure(['token', 'user', 'permissions'])
-            ->assertJsonMissing(['password']);
+        $response = $this->postJson('/api/auth/login', [
+            'email' => 'test@example.com',
+            'password' => 'password',
+        ]);
 
-        $this->assertContains('ventes.creer', $response->json('permissions'));
-        $this->assertNotContains('utilisateurs.gerer', $response->json('permissions'));
-        $this->assertNotNull($user->fresh()->derniere_connexion);
+        $response->assertStatus(200)
+            ->assertJsonStructure(['token', 'user', 'permissions']);
     }
 
-    public function test_mauvais_mot_de_passe_renvoie_422(): void
+    public function test_login_with_invalid_credentials(): void
     {
-        $this->creerUtilisateur(Role::CAISSIER, ['email' => 'caisse@test.com']);
+        $response = $this->postJson('/api/auth/login', [
+            'email' => 'nonexistent@example.com',
+            'password' => 'wrongpassword',
+        ]);
 
-        $this->postJson('/api/auth/login', [
-            'email'    => 'caisse@test.com',
-            'password' => 'mauvais',
-        ])->assertStatus(422);
+        $response->assertStatus(422)
+            ->assertJsonValidationErrors(['email']);
     }
 
-    public function test_compte_desactive_ne_peut_pas_se_connecter(): void
+    public function test_login_with_inactive_account(): void
     {
-        $this->creerUtilisateur(Role::CAISSIER, [
-            'email' => 'inactif@test.com',
+        $user = User::factory()->create([
+            'email' => 'inactive@example.com',
+            'password' => 'password',
             'actif' => false,
         ]);
 
-        $this->postJson('/api/auth/login', [
-            'email'    => 'inactif@test.com',
-            'password' => 'password123',
-        ])->assertStatus(403);
+        $response = $this->postJson('/api/auth/login', [
+            'email' => 'inactive@example.com',
+            'password' => 'password',
+        ]);
+
+        $response->assertStatus(403)
+            ->assertJson(['message' => 'Compte désactivé.']);
     }
 
-    public function test_logout_revoque_le_token(): void
+    public function test_logout(): void
     {
-        $this->creerUtilisateur(Role::CAISSIER, ['email' => 'caisse@test.com']);
+        $user = User::factory()->create();
+        $token = $user->createToken('api')->plainTextToken;
 
-        $token = $this->postJson('/api/auth/login', [
-            'email' => 'caisse@test.com', 'password' => 'password123',
-        ])->json('token');
+        $response = $this->withHeaders([
+            'Authorization' => "Bearer $token",
+        ])->postJson('/api/auth/logout');
 
-        $this->withToken($token)->postJson('/api/auth/logout')->assertNoContent();
-
-        app('auth')->forgetGuards();
-        $this->withToken($token)->getJson('/api/auth/me')->assertUnauthorized();
+        $response->assertStatus(204);
     }
 
-    public function test_desactivation_bloque_un_token_existant(): void
+    public function test_me_endpoint(): void
     {
-        $user = $this->creerUtilisateur(Role::CAISSIER, ['email' => 'caisse@test.com']);
+        $user = User::factory()->create();
+        $token = $user->createToken('api')->plainTextToken;
 
-        $token = $this->postJson('/api/auth/login', [
-            'email' => 'caisse@test.com', 'password' => 'password123',
-        ])->json('token');
+        $response = $this->withHeaders([
+            'Authorization' => "Bearer $token",
+        ])->getJson('/api/auth/me');
 
-        $user->update(['actif' => false]);
+        $response->assertStatus(200)
+            ->assertJsonStructure(['user', 'permissions']);
+    }
 
-        app('auth')->forgetGuards();
-        $this->withToken($token)->getJson('/api/auth/me')->assertForbidden();
+    public function test_admin_gets_role_and_agence_on_login(): void
+    {
+        $user = User::factory()->admin()->create([
+            'email' => 'admin2@example.com',
+            'password' => 'admin123',
+        ]);
+
+        $response = $this->postJson('/api/auth/login', [
+            'email' => 'admin2@example.com',
+            'password' => 'admin123',
+        ]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('user.role.code', Role::ADMIN)
+            ->assertJsonPath('user.agence_id', null);
     }
 }

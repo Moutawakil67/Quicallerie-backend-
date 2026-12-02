@@ -12,10 +12,13 @@ class EnsureCompteActif
     {
         $user = $request->user();
 
-        if (! $user || ! $user->actif) {
-            $user?->currentAccessToken()?->delete();
+        if ($user && ! $user->actif) {
+            $user->currentAccessToken()?->delete();
 
-            return response()->json(['message' => 'Compte désactivé.'], 403);
+            return response()->json([
+                'message' => 'Compte désactivé.',
+                'code' => 'COMPTE_DESACTIVE',
+            ], 403);
         }
 
         return $next($request);

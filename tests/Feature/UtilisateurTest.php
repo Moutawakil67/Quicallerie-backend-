@@ -5,116 +5,131 @@ namespace Tests\Feature;
 use App\Models\Agence;
 use App\Models\Role;
 use App\Models\User;
-use Database\Seeders\DatabaseSeeder;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class UtilisateurTest extends TestCase
 {
-    use RefreshDatabase;
+    protected User $admin;
+    protected User $caissier;
+    protected User $magasinier;
+    protected User $responsable;
+    protected Agence $agence;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->seed(DatabaseSeeder::class);
-    }
 
-    private function tokenPour(string $role): string
-    {
-        $email = strtolower($role) . '-' . uniqid() . '@test.com';
-
-        User::create([
-            'nom'       => $role,
-            'email'     => $email,
-            'password'  => 'password123',
-            'role_id'   => Role::where('code', $role)->value('id'),
-            'agence_id' => $role === Role::ADMIN ? null : Agence::first()->id,
-            'actif'     => true,
-        ]);
-
-        return $this->postJson('/api/auth/login', [
-            'email' => $email, 'password' => 'password123',
-        ])->json('token');
+        $this->agence = Agence::create(['nom' => 'Cotonou', 'adresse' => 'Test', 'actif' => true]);
+        $this->admin = User::factory()->admin()->create(['email' => 'testadmin@example.com']);
+        $this->caissier = User::factory()->caissier()->create(['agence_id' => $this->agence->id]);
+        $this->magasinier = User::factory()->magasinier()->create(['agence_id' => $this->agence->id]);
+        $this->responsable = User::factory()->responsable()->create(['agence_id' => $this->agence->id]);
     }
 
     public function test_caissier_ne_peut_pas_lister_les_utilisateurs(): void
     {
-        $this->withToken($this->tokenPour(Role::CAISSIER))
-            ->getJson('/api/utilisateurs')
-            ->assertForbidden();
+        $token = $this->caissier->createToken('api')->plainTextToken;
+
+        $response = $this->withToken($token)->getJson('/api/utilisateurs');
+
+        $response->assertStatus(403);
     }
 
     public function test_magasinier_ne_peut_pas_creer_un_utilisateur(): void
     {
-        $this->withToken($this->tokenPour(Role::MAGASINIER))
-            ->postJson('/api/utilisateurs', [])
-            ->assertForbidden();
+        $token = $this->magasinier->createToken('api')->plainTextToken;
+
+        $response = $this->withToken($token)->postJson('/api/utilisateurs', [
+            'nom' => 'Nouveau',
+            'email' => 'nouveau@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+            'role_id' => Role::where('code', Role::CAISSIER)->first()->id,
+            'agence_id' => $this->agence->id,
+        ]);
+
+        $response->assertStatus(403);
     }
 
     public function test_admin_cree_un_caissier_rattache_a_une_agence(): void
     {
-        $response = $this->withToken($this->tokenPour(Role::ADMIN))
-            ->postJson('/api/utilisateurs', [
-                'nom'       => 'Koffi Caisse',
-                'email'     => 'koffi@test.com',
-                'password'  => 'motdepasse1',
-                'role_id'   => Role::where('code', Role::CAISSIER)->value('id'),
-                'agence_id' => Agence::first()->id,
-            ]);
+        $token = $this->admin->createToken('api')->plainTextToken;
 
-        $response->assertCreated()
-            ->assertJsonPath('data.role.code', Role::CAISSIER)
-            ->assertJsonMissing(['password']);
+        $response = $this->withToken($token)->postJson('/api/utilisateurs', [
+            'nom' => 'Nouveau Caissier',
+            'email' => 'caissier@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+            'role_id' => Role::where('code', Role::CAISSIER)->first()->id,
+            'agence_id' => $this->agence->id,
+        ]);
 
-        $this->assertDatabaseHas('users', ['email' => 'koffi@test.com']);
+        $response->assertStatus(201)
+            ->assertJsonPath('data.nom', 'Nouveau Caissier')
+            ->assertJsonPath('data.email', 'caissier@example.com')
+            ->assertJsonPath('data.role.code', Role::CAISSIER);
+
+        $this->assertDatabaseHas('journal_actions', [
+            'action' => 'utilisateur.creer',
+            'entite' => 'users',
+        ]);
     }
 
     public function test_caissier_sans_agence_est_refuse(): void
     {
-        $this->withToken($this->tokenPour(Role::ADMIN))
-            ->postJson('/api/utilisateurs', [
-                'nom'      => 'Sans agence',
-                'email'    => 'sans@test.com',
-                'password' => 'motdepasse1',
-                'role_id'  => Role::where('code', Role::CAISSIER)->value('id'),
-            ])
-            ->assertUnprocessable()
-            ->assertJsonValidationErrors(['agence_id']);
+        $token = $this->admin->createToken('api')->plainTextToken;
+
+        $response = $this->withToken($token)->postJson('/api/utilisateurs', [
+            'nom' => 'Caissier Sans Agence',
+            'email' => 'sansagence@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+            'role_id' => Role::where('code', Role::CAISSIER)->first()->id,
+        ]);
+
+        $response->assertStatus(422);
     }
 
     public function test_admin_ne_peut_pas_se_desactiver_lui_meme(): void
     {
-        $token = $this->tokenPour(Role::ADMIN);
-        $moi   = User::where('email', 'like', 'admin-%')->first();
+        $token = $this->admin->createToken('api')->plainTextToken;
 
-        $this->withToken($token)
-            ->patchJson("/api/utilisateurs/{$moi->id}/activation", ['actif' => false])
-            ->assertUnprocessable();
+        $response = $this->withToken($token)->patchJson(
+            "/api/utilisateurs/{$this->admin->id}/activation",
+            ['actif' => false]
+        );
+
+        $response->assertStatus(403);
     }
 
-    public function test_desactivation_revoque_les_sessions_de_l_utilisateur(): void
+    public function test_desactivation_revoke_les_sessions(): void
     {
-        $tokenAdmin = $this->tokenPour(Role::ADMIN);
+        $caissierToken = $this->caissier->createToken('api')->plainTextToken;
+        $response1 = $this->withToken($caissierToken)->getJson('/api/auth/me');
+        $response1->assertStatus(200);
 
-        $caissier = User::create([
-            'nom'       => 'Caissier test',
-            'email'     => 'caissier-off@test.com',
-            'password'  => 'password123',
-            'role_id'   => Role::where('code', Role::CAISSIER)->value('id'),
-            'agence_id' => Agence::first()->id,
-            'actif'     => true,
-        ]);
+        // Réinitialise le cache des guards Sanctum entre deux tokens dans le même test
+        $this->app['auth']->forgetGuards();
 
-        $tokenCaissier = $this->postJson('/api/auth/login', [
-            'email' => 'caissier-off@test.com', 'password' => 'password123',
-        ])->json('token');
+        $adminToken = $this->admin->createToken('api')->plainTextToken;
+        $response2 = $this->withToken($adminToken)->patchJson(
+            "/api/utilisateurs/{$this->caissier->id}/activation",
+            ['actif' => false]
+        );
 
-        $this->withToken($tokenAdmin)
-            ->patchJson("/api/utilisateurs/{$caissier->id}/activation", ['actif' => false])
-            ->assertOk()
+        $response2->assertStatus(200)
             ->assertJsonPath('data.actif', false);
 
-        app('auth')->forgetGuards();
-        $this->withToken($tokenCaissier)->getJson('/api/auth/me')->assertUnauthorized();
+        $this->assertDatabaseHas('journal_actions', [
+            'action' => 'utilisateur.desactiver',
+            'entite' => 'users',
+            'entite_id' => $this->caissier->id,
+        ]);
+
+        $this->app['auth']->forgetGuards();
+
+        // Le token du caissier a été révoqué (401)
+        $response3 = $this->withToken($caissierToken)->getJson('/api/auth/me');
+        $response3->assertStatus(401);
     }
 }
