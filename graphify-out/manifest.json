@@ -6,10 +6,10 @@
     "semantic_hash": "433780159f10c81e5ed6df8c7eb24c14"
   },
   "app/Http/Controllers/Api/UtilisateurController.php": {
-    "mtime": 1795267291.8041239,
-    "seen": 1795287061.7616704,
-    "ast_hash": "d7ecd48a8856a4196908209275066375",
-    "semantic_hash": "d7ecd48a8856a4196908209275066375"
+    "mtime": 1796234343.9371772,
+    "seen": 1796235750.982283,
+    "ast_hash": "8c12056f64f01d8119de13e45e6a5670",
+    "semantic_hash": ""
   },
   "app/Http/Controllers/Controller.php": {
     "mtime": 1795280201.6790907,
@@ -18,16 +18,16 @@
     "semantic_hash": "b6d06d22be3ab268adcd7027aefc591c"
   },
   "app/Http/Middleware/CheckPermission.php": {
-    "mtime": 1795267239.953767,
-    "seen": 1795287061.7616837,
-    "ast_hash": "8748c160935a96cc5e902a535fa84671",
-    "semantic_hash": "8748c160935a96cc5e902a535fa84671"
+    "mtime": 1796225731.1186535,
+    "seen": 1796235750.982298,
+    "ast_hash": "e8b939f4ac82eb5992fb8309e663ee15",
+    "semantic_hash": ""
   },
   "app/Http/Middleware/EnsureCompteActif.php": {
-    "mtime": 1795267233.7056034,
-    "seen": 1795287061.7616897,
-    "ast_hash": "ee868fbc9e89dadf43397e10b057840c",
-    "semantic_hash": "ee868fbc9e89dadf43397e10b057840c"
+    "mtime": 1796234326.1687124,
+    "seen": 1796235750.9823024,
+    "ast_hash": "521b8099037f82800fa9c203f8f3e450",
+    "semantic_hash": ""
   },
   "app/Http/Requests/LoginRequest.php": {
     "mtime": 1795267252.9951084,
@@ -54,10 +54,10 @@
     "semantic_hash": "8e034f14aee409734a4b8946146e8f58"
   },
   "app/Models/Agence.php": {
-    "mtime": 1795267188.5014205,
-    "seen": 1795287061.7617178,
-    "ast_hash": "9a6102158c2668309bc9dac65cd80a2a",
-    "semantic_hash": "9a6102158c2668309bc9dac65cd80a2a"
+    "mtime": 1796220545.767979,
+    "seen": 1796235750.9823797,
+    "ast_hash": "9ee2182cd70c995ca3d2cc4a41eb536f",
+    "semantic_hash": ""
   },
   "app/Models/Concerns/FiltreParAgence.php": {
     "mtime": 1795267192.4685242,
@@ -72,16 +72,16 @@
     "semantic_hash": "55c820ce464a27e0b7ce104d1cb8d397"
   },
   "app/Models/Role.php": {
-    "mtime": 1795267179.500185,
-    "seen": 1795287061.7617393,
-    "ast_hash": "d0d178ecc6bbf973d326210bc737b4da",
-    "semantic_hash": "d0d178ecc6bbf973d326210bc737b4da"
+    "mtime": 1796161844.252581,
+    "seen": 1796235750.9825199,
+    "ast_hash": "ae26a12ed90759ef6c7b4467f8d9dfea",
+    "semantic_hash": ""
   },
   "app/Models/User.php": {
-    "mtime": 1795267197.847665,
-    "seen": 1795287061.7617493,
-    "ast_hash": "73662bd46fbc0bff1e35c55279a85911",
-    "semantic_hash": "73662bd46fbc0bff1e35c55279a85911"
+    "mtime": 1796234360.2686043,
+    "seen": 1796235750.9825332,
+    "ast_hash": "fbcb1585039572a5031807eb20f4212a",
+    "semantic_hash": ""
   },
   "artisan": {
     "mtime": 1795267366.5580802,
@@ -90,20 +90,20 @@
     "semantic_hash": "ef8701d39152d5bb8c32537827d441cf"
   },
   "bootstrap/app.php": {
-    "mtime": 1795267249.3960142,
-    "seen": 1795287061.761765,
-    "ast_hash": "a25be70552f3916921bcc62998e8b7c0",
-    "semantic_hash": "a25be70552f3916921bcc62998e8b7c0"
+    "mtime": 1796234480.0227373,
+    "seen": 1796235750.982638,
+    "ast_hash": "0463c40461f491f5790677391df8a9a3",
+    "semantic_hash": ""
   },
   "bootstrap/cache/packages.php": {
-    "mtime": 1795278389.9280493,
-    "seen": 1795287061.7617705,
+    "mtime": 1796163488.2774248,
+    "seen": 1796235750.982643,
     "ast_hash": "8920d25ab6565fca490e97c33e2b69a1",
     "semantic_hash": "8920d25ab6565fca490e97c33e2b69a1"
   },
   "bootstrap/cache/services.php": {
-    "mtime": 1795278322.0576348,
-    "seen": 1795287061.7617762,
+    "mtime": 1796163488.1637516,
+    "seen": 1796235750.982648,
     "ast_hash": "027b1d83c5d7eb4352e6f85801c5ca1f",
     "semantic_hash": "027b1d83c5d7eb4352e6f85801c5ca1f"
   },
@@ -168,46 +168,46 @@
     "semantic_hash": "eb77af89d184f92ec893eff344c34999"
   },
   "database/seeders/AdminSeeder.php": {
-    "mtime": 1795267225.9073994,
-    "seen": 1795287061.7618449,
-    "ast_hash": "f39f7f886551dca6e5703ac0620e4007",
-    "semantic_hash": "f39f7f886551dca6e5703ac0620e4007"
+    "mtime": 1796234588.150566,
+    "seen": 1796235750.9827895,
+    "ast_hash": "87ca12736894c79c5db4b4140a60a925",
+    "semantic_hash": ""
   },
   "database/seeders/AgenceSeeder.php": {
-    "mtime": 1795267219.5722337,
-    "seen": 1795287061.7618504,
-    "ast_hash": "99a7ee01342b3af720049de27a33b2d5",
-    "semantic_hash": "99a7ee01342b3af720049de27a33b2d5"
+    "mtime": 1796234586.3963661,
+    "seen": 1796235750.9827943,
+    "ast_hash": "a0ed8a084d11213655e2838f1ea5b521",
+    "semantic_hash": ""
   },
   "database/seeders/DatabaseSeeder.php": {
-    "mtime": 1795267229.2804878,
-    "seen": 1795287061.761856,
-    "ast_hash": "cc8b757aaee88519e86946a0adfc5679",
-    "semantic_hash": "cc8b757aaee88519e86946a0adfc5679"
+    "mtime": 1796234588.9045858,
+    "seen": 1796235750.982803,
+    "ast_hash": "676ced6eb080eae98ffd0a3f3cac42f2",
+    "semantic_hash": ""
   },
   "database/seeders/PermissionSeeder.php": {
-    "mtime": 1795267203.6398165,
-    "seen": 1795287061.7618613,
-    "ast_hash": "b319fa3a0aa248455a7072768e279e52",
-    "semantic_hash": "b319fa3a0aa248455a7072768e279e52"
+    "mtime": 1796234322.6076183,
+    "seen": 1796235750.9828122,
+    "ast_hash": "fc5c1bc64a848047fc9e7e8a45b2e5c0",
+    "semantic_hash": ""
   },
   "database/seeders/RolePermissionSeeder.php": {
-    "mtime": 1795275761.1508503,
-    "seen": 1795287061.7618668,
-    "ast_hash": "8daf21b449c830c241c950c4a00ed46d",
-    "semantic_hash": "8daf21b449c830c241c950c4a00ed46d"
+    "mtime": 1796234323.7906497,
+    "seen": 1796235750.9828165,
+    "ast_hash": "9a885adc50f63f375c77676f5514a77c",
+    "semantic_hash": ""
   },
   "database/seeders/RoleSeeder.php": {
-    "mtime": 1795267208.4949436,
-    "seen": 1795287061.7618718,
-    "ast_hash": "a4b1953ce91a7b0660f59be8c75305b7",
-    "semantic_hash": "a4b1953ce91a7b0660f59be8c75305b7"
+    "mtime": 1796161855.1218657,
+    "seen": 1796235750.9828215,
+    "ast_hash": "a8c059e629e39d43c386c13928bcf121",
+    "semantic_hash": ""
   },
   "routes/api.php": {
-    "mtime": 1795267297.7542796,
-    "seen": 1795287061.7618773,
-    "ast_hash": "9f0844806e1d18a1a91464d036686b51",
-    "semantic_hash": "9f0844806e1d18a1a91464d036686b51"
+    "mtime": 1796235064.5690298,
+    "seen": 1796235750.9828303,
+    "ast_hash": "d105fc69d1ee4f866865aef9f111b62c",
+    "semantic_hash": ""
   },
   "routes/web.php": {
     "mtime": 1795278389.6675987,
@@ -216,27 +216,27 @@
     "semantic_hash": "ce407ff5715c837d02b1aba7975bf512"
   },
   "tests/Feature/AuthTest.php": {
-    "mtime": 1795267309.696592,
-    "seen": 1795287061.7618876,
-    "ast_hash": "12de9b67c9b2f11bff8abc8aed073042",
-    "semantic_hash": "12de9b67c9b2f11bff8abc8aed073042"
+    "mtime": 1796219845.6169412,
+    "seen": 1796235750.9828484,
+    "ast_hash": "27eecf1420431fc293d17db69c4f5dd3",
+    "semantic_hash": ""
   },
   "tests/Feature/UtilisateurTest.php": {
-    "mtime": 1795267323.1689448,
-    "seen": 1795287061.7618926,
-    "ast_hash": "da3c11a96330370b4e70cb370d441994",
-    "semantic_hash": "da3c11a96330370b4e70cb370d441994"
+    "mtime": 1796234361.297506,
+    "seen": 1796235750.9828787,
+    "ast_hash": "aa7428c99dff00e10fe2b5efdb2bf732",
+    "semantic_hash": ""
   },
   "tests/TestCase.php": {
-    "mtime": 1795278895.7286012,
-    "seen": 1795287061.7618976,
-    "ast_hash": "330268ee3ec0aa605550c8dd62b11085",
-    "semantic_hash": "330268ee3ec0aa605550c8dd62b11085"
+    "mtime": 1796232655.4350533,
+    "seen": 1796235750.9828832,
+    "ast_hash": "ee1d8407fc9a765617709db3b598675c",
+    "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795280012.5212107,
-    "seen": 1795281157.5940998,
-    "ast_hash": "4f5e8415a92da5dd112ed159791792ac",
+    "mtime": 1796216819.413242,
+    "seen": 1796235750.982929,
+    "ast_hash": "633cf304e31faa77141c267549f2b2c7",
     "semantic_hash": ""
   },
   "README.md": {
@@ -245,28 +245,1282 @@
     "ast_hash": "d37b226559c5f948598288e9e0861e5e",
     "semantic_hash": ""
   },
-  "info/quincaillerie-phase1-auth-backend.md": {
-    "mtime": 1795006109.0,
-    "seen": 1795281157.5941074,
-    "ast_hash": "f0569c4fa984ecf6267a6c2230133fc0",
+  "app/Console/Commands/ExpirerReservationsCommand.php": {
+    "mtime": 1796234930.2745166,
+    "seen": 1796235750.9821577,
+    "ast_hash": "750334628c8f5f810117d4848ddae1cf",
     "semantic_hash": ""
   },
-  "info/regle.md": {
-    "mtime": 1795010602.700519,
-    "seen": 1795281157.5941114,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+  "app/Exceptions/MetierException.php": {
+    "mtime": 1796234479.7167294,
+    "seen": 1796235750.9821665,
+    "ast_hash": "451b44d3fae5f9116775eac72d92754b",
     "semantic_hash": ""
   },
-  "info/MCD_Phase1_Quincaillerie.pdf": {
-    "mtime": 1795005371.0,
-    "seen": 1795281157.594117,
-    "ast_hash": "562d069f0b854f4e34ebdcfa87748e92",
+  "app/Http/Controllers/Api/AgenceController.php": {
+    "mtime": 1796234344.9884305,
+    "seen": 1796235750.982176,
+    "ast_hash": "835fd7a2a4db1be0114b7678729d11da",
     "semantic_hash": ""
   },
-  "info/cahier-des-charges-quincaillerie-v2.pdf": {
-    "mtime": 1795003959.0,
-    "seen": 1795281157.594121,
-    "ast_hash": "0dbdb90e62ee6e3780ea888c76a85a4a",
+  "app/Http/Controllers/Api/BonLivraisonController.php": {
+    "mtime": 1796235061.2949443,
+    "seen": 1796235750.98219,
+    "ast_hash": "56e70c22c91664cce9ec5b92bc702bc1",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/CategorieController.php": {
+    "mtime": 1796234695.0283623,
+    "seen": 1796235750.9821944,
+    "ast_hash": "2da7372f9a389140f0f1eb41c9a1d2de",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/ClientController.php": {
+    "mtime": 1796234903.1348066,
+    "seen": 1796235750.9821987,
+    "ast_hash": "35814e569746955b0d9d80c26ab4fcd1",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/ClotureController.php": {
+    "mtime": 1796235060.1999156,
+    "seen": 1796235750.9822028,
+    "ast_hash": "f825b0e6eacc4dad47074bb44c1ff82c",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/CommandeController.php": {
+    "mtime": 1796234909.725979,
+    "seen": 1796235750.9822068,
+    "ast_hash": "0050937287aa984b53655b5e925efc08",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/DashboardController.php": {
+    "mtime": 1796234700.16191,
+    "seen": 1796235750.9822109,
+    "ast_hash": "dd32c890d34484875dec0c761ffe5353",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/DepenseController.php": {
+    "mtime": 1796235055.9568045,
+    "seen": 1796235750.9822154,
+    "ast_hash": "c029b02c85e8f76b1b35858a3a8c1849",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/DevisController.php": {
+    "mtime": 1796234905.9498801,
+    "seen": 1796235750.9822195,
+    "ast_hash": "fc54c7dc41ecbdb25779633a71a239c9",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/DocumentController.php": {
+    "mtime": 1796235062.2129683,
+    "seen": 1796235750.982224,
+    "ast_hash": "c07d56ecc49e8783e050fba124f62ddf",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/FournisseurController.php": {
+    "mtime": 1796234908.501947,
+    "seen": 1796235750.9822283,
+    "ast_hash": "dacf1c915ed7c47d0d81bde691cd0b8d",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/JournalActionController.php": {
+    "mtime": 1796234347.3402662,
+    "seen": 1796235750.9822326,
+    "ast_hash": "3b253d199f35700699319c6b83c65315",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/MouvementStockController.php": {
+    "mtime": 1796234698.1043847,
+    "seen": 1796235750.9822366,
+    "ast_hash": "011481778c2fab353e006f183c3cbf04",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/PaiementController.php": {
+    "mtime": 1796234904.2358353,
+    "seen": 1796235750.9822407,
+    "ast_hash": "ab19876fc26dd64c647ab9754a94f4cc",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/ParametreController.php": {
+    "mtime": 1796234346.3202395,
+    "seen": 1796235750.982245,
+    "ast_hash": "35fad658f81c8b0be02630cb1c0aaf71",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/PerteController.php": {
+    "mtime": 1796234910.8800092,
+    "seen": 1796235750.9822488,
+    "ast_hash": "8264df12552ba3b39616dda67007d120",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/ProduitController.php": {
+    "mtime": 1796234695.9243855,
+    "seen": 1796235750.982253,
+    "ast_hash": "986163e207fbce801d0f6c405747a717",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/RemiseController.php": {
+    "mtime": 1796234904.7918499,
+    "seen": 1796235750.9822571,
+    "ast_hash": "7cde9713b0318c77ab4ec4be719ab846",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/ReservationController.php": {
+    "mtime": 1796234907.2079132,
+    "seen": 1796235750.9822614,
+    "ast_hash": "7a9f8e627b2ff9d485b11a15b9d22b62",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/RetourController.php": {
+    "mtime": 1796234912.256045,
+    "seen": 1796235750.9822657,
+    "ast_hash": "6825e923b599555bce0d797e20aa4879",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/StockController.php": {
+    "mtime": 1796234696.978413,
+    "seen": 1796235750.9822698,
+    "ast_hash": "e5504023d3bf4943042bca24f19f1ea1",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/SyncController.php": {
+    "mtime": 1796235063.3049967,
+    "seen": 1796235750.9822736,
+    "ast_hash": "68edd150a3df11b47a35c70be88cc8c1",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/TransfertController.php": {
+    "mtime": 1796235047.8805933,
+    "seen": 1796235750.9822779,
+    "ast_hash": "6a295036d38a35a755ff9f91f083ed2c",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/Api/VenteController.php": {
+    "mtime": 1796234699.1155078,
+    "seen": 1796235750.9822874,
+    "ast_hash": "7d0b50502f7fa572b3f98dc2a1e68024",
+    "semantic_hash": ""
+  },
+  "app/Http/Requests/StoreAgenceRequest.php": {
+    "mtime": 1796162062.186459,
+    "seen": 1796235750.9823127,
+    "ast_hash": "ab724b19aa79122ff5744d3dd431fe35",
+    "semantic_hash": ""
+  },
+  "app/Http/Requests/StoreProduitRequest.php": {
+    "mtime": 1796234664.913491,
+    "seen": 1796235750.9823167,
+    "ast_hash": "f703e2a4c95561e5e88d9d80c866569b",
+    "semantic_hash": ""
+  },
+  "app/Http/Requests/StoreUserRequest.php": {
+    "mtime": 1796161977.2250674,
+    "seen": 1796235750.9823208,
+    "ast_hash": "94738833e7a59de1ad7ea136d07df8f1",
+    "semantic_hash": ""
+  },
+  "app/Http/Requests/StoreVenteRequest.php": {
+    "mtime": 1796234666.7266219,
+    "seen": 1796235750.9823308,
+    "ast_hash": "df0152c15117a785a067240c7fb15143",
+    "semantic_hash": ""
+  },
+  "app/Http/Requests/UpdateAgenceRequest.php": {
+    "mtime": 1796223565.8033073,
+    "seen": 1796235750.9823353,
+    "ast_hash": "f1769d1d1f942c635e0301133c30713b",
+    "semantic_hash": ""
+  },
+  "app/Http/Requests/UpdateProduitRequest.php": {
+    "mtime": 1796234666.1233456,
+    "seen": 1796235750.9823394,
+    "ast_hash": "1bdde690b30678ce671899d998ca40cc",
+    "semantic_hash": ""
+  },
+  "app/Http/Requests/UpdateUserRequest.php": {
+    "mtime": 1796162032.0165882,
+    "seen": 1796235750.9823434,
+    "ast_hash": "03c9f24ac1c654d09a5f2e02d7f75434",
+    "semantic_hash": ""
+  },
+  "app/Http/Resources/AgenceResource.php": {
+    "mtime": 1796223292.6469736,
+    "seen": 1796235750.9823532,
+    "ast_hash": "6bb868892ea76216f30da35e019a22e6",
+    "semantic_hash": ""
+  },
+  "app/Http/Resources/ProduitResource.php": {
+    "mtime": 1796234667.5696437,
+    "seen": 1796235750.9823573,
+    "ast_hash": "d24dc52c9500e37d3df2134df81b6565",
+    "semantic_hash": ""
+  },
+  "app/Http/Resources/StockResource.php": {
+    "mtime": 1796234668.6006708,
+    "seen": 1796235750.9823616,
+    "ast_hash": "8788ea1128a0bc7c91f47232a37d870a",
+    "semantic_hash": ""
+  },
+  "app/Http/Resources/UtilisateurResource.php": {
+    "mtime": 1796223312.0540383,
+    "seen": 1796235750.9823709,
+    "ast_hash": "8d7f27a7b7fbfe236197b5b788386420",
+    "semantic_hash": ""
+  },
+  "app/Http/Resources/VenteResource.php": {
+    "mtime": 1796234670.559722,
+    "seen": 1796235750.9823751,
+    "ast_hash": "e6c24e3e30ead4176d0d05e6e4098309",
+    "semantic_hash": ""
+  },
+  "app/Models/BonLivraison.php": {
+    "mtime": 1796234535.776196,
+    "seen": 1796235750.9823844,
+    "ast_hash": "e7c0cb2de2bb9aeb5e034de1f40a467e",
+    "semantic_hash": ""
+  },
+  "app/Models/Category.php": {
+    "mtime": 1796234480.8767598,
+    "seen": 1796235750.9823887,
+    "ast_hash": "a1318985917ddb435ee761fca780cf38",
+    "semantic_hash": ""
+  },
+  "app/Models/Client.php": {
+    "mtime": 1796234502.6663296,
+    "seen": 1796235750.9823925,
+    "ast_hash": "5453243f2ca86429d39aa5b9dd3b7cb7",
+    "semantic_hash": ""
+  },
+  "app/Models/ClotureCaisse.php": {
+    "mtime": 1796234534.749169,
+    "seen": 1796235750.9823966,
+    "ast_hash": "1b6101e85fcc220c513425e287db5499",
+    "semantic_hash": ""
+  },
+  "app/Models/Commande.php": {
+    "mtime": 1796234528.9040163,
+    "seen": 1796235750.9824007,
+    "ast_hash": "f591c3e891cab30c2bcc581a1c9ef7a3",
+    "semantic_hash": ""
+  },
+  "app/Models/Concerns/HasUuid.php": {
+    "mtime": 1796234480.4257479,
+    "seen": 1796235750.98241,
+    "ast_hash": "19ab5c0d69f9a32c7da81fc8137aa294",
+    "semantic_hash": ""
+  },
+  "app/Models/Depense.php": {
+    "mtime": 1796234533.598139,
+    "seen": 1796235750.9824142,
+    "ast_hash": "7971b9e890035e39e945886eb7afb775",
+    "semantic_hash": ""
+  },
+  "app/Models/Devis.php": {
+    "mtime": 1796234504.3843746,
+    "seen": 1796235750.9824207,
+    "ast_hash": "a12e2d1d342d84d8b640f6c301c0a722",
+    "semantic_hash": ""
+  },
+  "app/Models/Fournisseur.php": {
+    "mtime": 1796234527.5829816,
+    "seen": 1796235750.9824255,
+    "ast_hash": "4febd8b5e9f16bde8bb613b1f64a493e",
+    "semantic_hash": ""
+  },
+  "app/Models/JournalAction.php": {
+    "mtime": 1796220564.8248882,
+    "seen": 1796235750.9824295,
+    "ast_hash": "15af174496767ec98ed9281b65b87aa9",
+    "semantic_hash": ""
+  },
+  "app/Models/LigneCommande.php": {
+    "mtime": 1796234530.045046,
+    "seen": 1796235750.9824336,
+    "ast_hash": "ee6d1c0717f5b4cb1f44b629c84ee596",
+    "semantic_hash": ""
+  },
+  "app/Models/LigneDevis.php": {
+    "mtime": 1796234505.2643976,
+    "seen": 1796235750.9824376,
+    "ast_hash": "e436bffbb31a5c376ed7ba9fe16d6b09",
+    "semantic_hash": ""
+  },
+  "app/Models/LigneReservation.php": {
+    "mtime": 1796234507.1851354,
+    "seen": 1796235750.9824417,
+    "ast_hash": "2903407153ecd07baa893cd830fa365f",
+    "semantic_hash": ""
+  },
+  "app/Models/LigneVente.php": {
+    "mtime": 1796234509.0484967,
+    "seen": 1796235750.9824467,
+    "ast_hash": "09665c7a0e88033ff936eae63d444ae5",
+    "semantic_hash": ""
+  },
+  "app/Models/MouvementStock.php": {
+    "mtime": 1796234482.4960203,
+    "seen": 1796235750.9824548,
+    "ast_hash": "7e26beeef24b384b945231275ad91eed",
+    "semantic_hash": ""
+  },
+  "app/Models/Paiement.php": {
+    "mtime": 1796234509.9915214,
+    "seen": 1796235750.982463,
+    "ast_hash": "d628772e063233f2eea38366b1d0791b",
+    "semantic_hash": ""
+  },
+  "app/Models/Parametre.php": {
+    "mtime": 1796161863.7370918,
+    "seen": 1796235750.9824705,
+    "ast_hash": "76784d6cc3c2ef3eb46c0c6f279ff229",
+    "semantic_hash": ""
+  },
+  "app/Models/Produit.php": {
+    "mtime": 1796234481.4757752,
+    "seen": 1796235750.9824893,
+    "ast_hash": "4d5a8d5820016b63dfc79c0afa7c785a",
+    "semantic_hash": ""
+  },
+  "app/Models/Remise.php": {
+    "mtime": 1796234503.5283523,
+    "seen": 1796235750.982497,
+    "ast_hash": "bd63b7866622cd89dd3d9f9e3a2ec8cc",
+    "semantic_hash": ""
+  },
+  "app/Models/Reservation.php": {
+    "mtime": 1796234506.2044222,
+    "seen": 1796235750.9825058,
+    "ast_hash": "aaebc5c18b21e41182e34d4f3cf75115",
+    "semantic_hash": ""
+  },
+  "app/Models/Retour.php": {
+    "mtime": 1796234532.4111078,
+    "seen": 1796235750.982514,
+    "ast_hash": "2fb4304d51f5970356715d79afe902e7",
+    "semantic_hash": ""
+  },
+  "app/Models/Stock.php": {
+    "mtime": 1796234482.0287898,
+    "seen": 1796235750.9825244,
+    "ast_hash": "2b43248c9690765fc73d7d872efc8207",
+    "semantic_hash": ""
+  },
+  "app/Models/TransfertStock.php": {
+    "mtime": 1796234531.386081,
+    "seen": 1796235750.9825284,
+    "ast_hash": "e5b707a0d5ae20e6d91e508f4d373f27",
+    "semantic_hash": ""
+  },
+  "app/Models/Vente.php": {
+    "mtime": 1796234508.1624734,
+    "seen": 1796235750.9825375,
+    "ast_hash": "341a8b1c14f38fabc352001afaa39929",
+    "semantic_hash": ""
+  },
+  "app/Policies/UserPolicy.php": {
+    "mtime": 1796162038.5595064,
+    "seen": 1796235750.9825418,
+    "ast_hash": "76d15748a251a8ec551567645796efe5",
+    "semantic_hash": ""
+  },
+  "app/Services/ClotureService.php": {
+    "mtime": 1796234991.4281163,
+    "seen": 1796235750.9825459,
+    "ast_hash": "b488f07a526b78ddf3afbd967ee0ce99",
+    "semantic_hash": ""
+  },
+  "app/Services/CreditService.php": {
+    "mtime": 1796234865.4313276,
+    "seen": 1796235750.9825504,
+    "ast_hash": "6b224cadeb695e32d678160199a1b9a2",
+    "semantic_hash": ""
+  },
+  "app/Services/DashboardService.php": {
+    "mtime": 1796234639.8185544,
+    "seen": 1796235750.982555,
+    "ast_hash": "ebc903f59118ec2a651cb0dfc0517cde",
+    "semantic_hash": ""
+  },
+  "app/Services/DevisService.php": {
+    "mtime": 1796234867.7738814,
+    "seen": 1796235750.9825718,
+    "ast_hash": "61b54cec078fed8677a921985ae22150",
+    "semantic_hash": ""
+  },
+  "app/Services/JournalService.php": {
+    "mtime": 1796161945.7142413,
+    "seen": 1796235750.9825768,
+    "ast_hash": "4b1e1922a3a67f8a0593cfc5805cfa21",
+    "semantic_hash": ""
+  },
+  "app/Services/LivraisonService.php": {
+    "mtime": 1796234999.5103278,
+    "seen": 1796235750.9825811,
+    "ast_hash": "dc594cc9d2970eba6f9da529779520ef",
+    "semantic_hash": ""
+  },
+  "app/Services/NumeroService.php": {
+    "mtime": 1796234536.969227,
+    "seen": 1796235750.9825854,
+    "ast_hash": "dfcd4d7581d55b56e03a7aaa6c808a3c",
+    "semantic_hash": ""
+  },
+  "app/Services/PdfService.php": {
+    "mtime": 1796235003.4304304,
+    "seen": 1796235750.9825897,
+    "ast_hash": "b2e2d15b9890735fffd769a9dbd5f691",
+    "semantic_hash": ""
+  },
+  "app/Services/ReceptionService.php": {
+    "mtime": 1796234870.4279509,
+    "seen": 1796235750.9825938,
+    "ast_hash": "ab7e88936982fa4fab2abded834060ff",
+    "semantic_hash": ""
+  },
+  "app/Services/RemiseService.php": {
+    "mtime": 1796234866.817942,
+    "seen": 1796235750.9825978,
+    "ast_hash": "c83e8cec0d6ce88639b8bda282e7511d",
+    "semantic_hash": ""
+  },
+  "app/Services/ReservationService.php": {
+    "mtime": 1796234869.1869185,
+    "seen": 1796235750.982602,
+    "ast_hash": "6835388d2e09d7db80ac472e00b6f76f",
+    "semantic_hash": ""
+  },
+  "app/Services/RetourService.php": {
+    "mtime": 1796234871.574981,
+    "seen": 1796235750.9826062,
+    "ast_hash": "854cb33171276712745626c044d10257",
+    "semantic_hash": ""
+  },
+  "app/Services/ScoreFideliteService.php": {
+    "mtime": 1796234663.9685497,
+    "seen": 1796235750.9826107,
+    "ast_hash": "0dbfad70a925565a55568a3c4586f9d5",
+    "semantic_hash": ""
+  },
+  "app/Services/StockService.php": {
+    "mtime": 1796234637.1278474,
+    "seen": 1796235750.9826148,
+    "ast_hash": "e9fa9117cbf8bc32a6d2c00030a952c7",
+    "semantic_hash": ""
+  },
+  "app/Services/SyncService.php": {
+    "mtime": 1796235007.007524,
+    "seen": 1796235750.9826188,
+    "ast_hash": "5e6b1dee022c9c471f93231722aa5bbb",
+    "semantic_hash": ""
+  },
+  "app/Services/TransfertService.php": {
+    "mtime": 1796234983.351905,
+    "seen": 1796235750.9826229,
+    "ast_hash": "80b2dae62e2b7713f915b1b813848de4",
+    "semantic_hash": ""
+  },
+  "app/Services/VenteService.php": {
+    "mtime": 1796234638.4938831,
+    "seen": 1796235750.9826272,
+    "ast_hash": "caadf2cb4c5ef7cf1aa2dbfe5ca846a2",
+    "semantic_hash": ""
+  },
+  "config/middleware.php": {
+    "mtime": 1796225721.1593971,
+    "seen": 1796235750.9826624,
+    "ast_hash": "350c459383c72663b018bc0ea8ef5828",
+    "semantic_hash": ""
+  },
+  "database/factories/AgenceFactory.php": {
+    "mtime": 1796163363.227408,
+    "seen": 1796235750.9826715,
+    "ast_hash": "9fc8e84ec7100edb5082b902b953da0b",
+    "semantic_hash": ""
+  },
+  "database/factories/UserFactory.php": {
+    "mtime": 1796234324.9686809,
+    "seen": 1796235750.982676,
+    "ast_hash": "f9f2129756145c83e99d23557848f6c4",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_11_18_000006_create_parametres_table.php": {
+    "mtime": 1796161824.00705,
+    "seen": 1796235750.9827065,
+    "ast_hash": "cd806a42bd7c12df590bb01f34d8321e",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_11_18_000007_create_journal_actions_table.php": {
+    "mtime": 1796161836.21137,
+    "seen": 1796235750.9827108,
+    "ast_hash": "a2c8842eaf48699764b6ef590fa93f2c",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_11_18_000008_add_uuid_to_users_table.php": {
+    "mtime": 1796162122.658881,
+    "seen": 1796235750.9827151,
+    "ast_hash": "f5f09aac117a296492a24bc2b20a75dc",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_01_000001_create_categories_and_produits_tables.php": {
+    "mtime": 1796234429.0744045,
+    "seen": 1796235750.98273,
+    "ast_hash": "aa40f46e3fd152694d32e8fe24883dc2",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_01_000002_create_stocks_table.php": {
+    "mtime": 1796234430.4434402,
+    "seen": 1796235750.9827347,
+    "ast_hash": "eb94253fed7ad19d6ffe0e2b6296e0fa",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_01_000003_create_clients_table.php": {
+    "mtime": 1796234431.5104682,
+    "seen": 1796235750.982739,
+    "ast_hash": "d61c553686da930904d9cf11785f4b44",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_01_000004_create_remises_table.php": {
+    "mtime": 1796234432.417492,
+    "seen": 1796235750.982743,
+    "ast_hash": "07eecaaf4ee58f3a0d089b47d6ed70f1",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_01_000005_create_devis_tables.php": {
+    "mtime": 1796234434.065535,
+    "seen": 1796235750.982747,
+    "ast_hash": "59949eb2b6cbf3e9c5edcbf25e3ebc15",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_01_000006_create_reservations_tables.php": {
+    "mtime": 1796234435.1185625,
+    "seen": 1796235750.9827514,
+    "ast_hash": "13a1c751452e3776457460b6766f570d",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_01_000007_create_ventes_and_lignes_vente_tables.php": {
+    "mtime": 1796234436.2485921,
+    "seen": 1796235750.982756,
+    "ast_hash": "1a71e24889c0acf4affc73973ccd18e3",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_01_000008_create_paiements_table.php": {
+    "mtime": 1796234437.69863,
+    "seen": 1796235750.98276,
+    "ast_hash": "cd9c14ba5dc785ff962827e4606b7bc5",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_01_000009_create_fournisseurs_and_commandes_tables.php": {
+    "mtime": 1796234459.9972134,
+    "seen": 1796235750.9827642,
+    "ast_hash": "c26c0981d2f583738d1f9a740caa822d",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_01_000010_create_transferts_stock_table.php": {
+    "mtime": 1796234461.4982526,
+    "seen": 1796235750.9827683,
+    "ast_hash": "ce72a8be0d56039a65668ae05f4aaa5d",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_01_000011_create_retours_table.php": {
+    "mtime": 1796234462.506279,
+    "seen": 1796235750.9827726,
+    "ast_hash": "5ee1fa714b5e6c826dc81a350f49749a",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_01_000012_create_mouvements_stock_table.php": {
+    "mtime": 1796234463.538306,
+    "seen": 1796235750.9827766,
+    "ast_hash": "58db023634b447d614920efcdaec0672",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_01_000013_create_depenses_and_clotures_caisse_tables.php": {
+    "mtime": 1796234464.6683357,
+    "seen": 1796235750.9827812,
+    "ast_hash": "df378f75ec51fa019003eef1f7f77705",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_01_000014_create_bons_livraison_table.php": {
+    "mtime": 1796234465.5903597,
+    "seen": 1796235750.9827852,
+    "ast_hash": "89be73b2d96854c9c887d21021839b89",
+    "semantic_hash": ""
+  },
+  "database/seeders/CategorieSeeder.php": {
+    "mtime": 1796234587.2765431,
+    "seen": 1796235750.9827986,
+    "ast_hash": "8b1a920e2c36efe2a65477f50e0c7356",
+    "semantic_hash": ""
+  },
+  "database/seeders/ParametresSeeder.php": {
+    "mtime": 1796162099.12953,
+    "seen": 1796235750.9828076,
+    "ast_hash": "00c2a8b925a42cc60891fc86c73e5bc4",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/tokens.json_design_tokens_antigravity.json": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9828258,
+    "ast_hash": "166ced070e2bab165fd50bdfbeeeb66c",
+    "semantic_hash": ""
+  },
+  "routes/console.php": {
+    "mtime": 1796234931.4245467,
+    "seen": 1796235750.9828346,
+    "ast_hash": "2bf4c6ce0110ba566e9d2e79df60b6e2",
+    "semantic_hash": ""
+  },
+  "tests/Feature/AgenceTest.php": {
+    "mtime": 1796163536.502951,
+    "seen": 1796235750.9828439,
+    "ast_hash": "385c06c3b30fb1c48a18bee066a9995b",
+    "semantic_hash": ""
+  },
+  "tests/Feature/CatalogueStockVenteTest.php": {
+    "mtime": 1796235293.8470283,
+    "seen": 1796235750.982853,
+    "ast_hash": "dd488dd4fbcd7f31e8da8653b085afb4",
+    "semantic_hash": ""
+  },
+  "tests/Feature/ClientCreditRemiseTest.php": {
+    "mtime": 1796235301.9212394,
+    "seen": 1796235750.9828572,
+    "ast_hash": "59889609ac933f9e75056546178f8c97",
+    "semantic_hash": ""
+  },
+  "tests/Feature/DevisReservationFournisseurTest.php": {
+    "mtime": 1796235310.0014508,
+    "seen": 1796235750.9828615,
+    "ast_hash": "b0dbf01212bf0091b71956cd4bdca0ab",
+    "semantic_hash": ""
+  },
+  "tests/Feature/ParametreTest.php": {
+    "mtime": 1796235334.740098,
+    "seen": 1796235750.9828656,
+    "ast_hash": "ff6b73b0fb2bdb9c40c11dde6aa01f35",
+    "semantic_hash": ""
+  },
+  "tests/Feature/Phase3WorkflowTest.php": {
+    "mtime": 1796235313.6615465,
+    "seen": 1796235750.98287,
+    "ast_hash": "82aafddd90beba1ce42ea32cef6fee8d",
+    "semantic_hash": ""
+  },
+  "tests/Feature/RoleTest.php": {
+    "mtime": 1796235455.911268,
+    "seen": 1796235750.9828742,
+    "ast_hash": "876d3648f341acbee9249172232f3d64",
+    "semantic_hash": ""
+  },
+  "tests/Unit/ScoreFideliteTest.php": {
+    "mtime": 1796235285.7578166,
+    "seen": 1796235750.9828875,
+    "ast_hash": "aff0469d933e592a819a813fa3aab8a5",
+    "semantic_hash": ""
+  },
+  ".agent/rules/economie-tokens.md": {
+    "mtime": 1796155467.0453265,
+    "seen": 1796235750.9828918,
+    "ast_hash": "633cf304e31faa77141c267549f2b2c7",
+    "semantic_hash": ""
+  },
+  ".agent/skills/browser-testing-with-devtools/SKILL.md": {
+    "mtime": 1795264666.934715,
+    "seen": 1796235750.9828959,
+    "ast_hash": "7e3ebfd7491ed10c3efb3a78f5eeb5ce",
+    "semantic_hash": ""
+  },
+  ".agent/skills/code-review-and-quality/SKILL.md": {
+    "mtime": 1795264666.935113,
+    "seen": 1796235750.9829,
+    "ast_hash": "786694297eca64ca8792b137b94da40c",
+    "semantic_hash": ""
+  },
+  ".agent/skills/code-simplification/SKILL.md": {
+    "mtime": 1795264666.935519,
+    "seen": 1796235750.982904,
+    "ast_hash": "82b5a907b2583357bfc6686090768623",
+    "semantic_hash": ""
+  },
+  ".agent/skills/context-engineering/SKILL.md": {
+    "mtime": 1795264666.935843,
+    "seen": 1796235750.9829082,
+    "ast_hash": "cd0d5b4e015694536c6afdd0484eeae7",
+    "semantic_hash": ""
+  },
+  ".agent/skills/debugging-and-error-recovery/SKILL.md": {
+    "mtime": 1795264666.936105,
+    "seen": 1796235750.9829125,
+    "ast_hash": "e0e999ef3a4afb1a50c6e2eca8c9c1da",
+    "semantic_hash": ""
+  },
+  ".agent/skills/find-skills/SKILL.md": {
+    "mtime": 1795264223.458299,
+    "seen": 1796235750.9829164,
+    "ast_hash": "62b297abdee9aea84c577ab2e04e1974",
+    "semantic_hash": ""
+  },
+  ".agent/skills/incremental-implementation/SKILL.md": {
+    "mtime": 1795264666.936331,
+    "seen": 1796235750.9829204,
+    "ast_hash": "4bf69e4ab81601c958335bc1e938f657",
+    "semantic_hash": ""
+  },
+  ".agent/skills/test-driven-development/SKILL.md": {
+    "mtime": 1795264666.936576,
+    "seen": 1796235750.9829245,
+    "ast_hash": "229719eb3cac2274a66469565a0806ea",
+    "semantic_hash": ""
+  },
+  "info/avenant-cahier-v3.1.md": {
+    "mtime": 1796152274.0,
+    "seen": 1796235750.9829383,
+    "ast_hash": "4a564a407b47d1e4c5a52e8fd10118bb",
+    "semantic_hash": ""
+  },
+  "info/cahier_des_charges_quincaillerie_v3.md": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9829428,
+    "ast_hash": "cd85d193f29186b21f7c2486b3bc210a",
+    "semantic_hash": ""
+  },
+  "info/consignes-backend-laravel-v1.1.md": {
+    "mtime": 1796152274.0,
+    "seen": 1796235750.9829469,
+    "ast_hash": "4eae578a102d62f7980a8553b47286c0",
+    "semantic_hash": ""
+  },
+  "info/mcd-backend-v3.1.md": {
+    "mtime": 1796152274.0,
+    "seen": 1796235750.982951,
+    "ast_hash": "a30e86f3331e1568db617c18105cf54c",
+    "semantic_hash": ""
+  },
+  "info/mld-backend-v1.0.md": {
+    "mtime": 1796152274.0,
+    "seen": 1796235750.9829547,
+    "ast_hash": "29b42d1120ea4fa242b569666c95ddf1",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/DESIGN.md": {
+    "mtime": 1796148980.0,
+    "seen": 1796235750.9829588,
+    "ast_hash": "c975b18f099b4d3f324e82c21d6835d2",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/acc_s_refus_s_curit/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.982963,
+    "ast_hash": "3efdb9326de96f6bf2d4797e10459c61",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/agences_et_param_tres_de_gestion/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9829676,
+    "ast_hash": "0374d5f521d30ccce23466073813114d",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/aper_u_facture_normalis_e_a4/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9829717,
+    "ast_hash": "ad981abefc7fb72b853a7c7399194736",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/aper_u_re_u_thermique_80mm/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.982979,
+    "ast_hash": "313fc6502c0c8bd54af5493e3ae5d917",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/bon_de_commande_fournisseur/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9829834,
+    "ast_hash": "5f5dbf39f20594fff45b2c17103a3633",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/bon_de_transfert_inter_agences/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9829879,
+    "ast_hash": "dba9d2953e6fee99468c3fe961f534d2",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/bons_de_livraison_chantier/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.982992,
+    "ast_hash": "7255701c27b34bead197a419b35aadd0",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/caisse_nouvelle_vente/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9829962,
+    "ast_hash": "813d68eb3082f0220bd1fb550d377bfc",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/catalogue_alertes_stock/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830003,
+    "ast_hash": "cf02a887937da987c43e20aac56f31f3",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/cl_ture_de_caisse_journali_re/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830043,
+    "ast_hash": "3b911140d761a8c87b23f410353f8ab8",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/classement_top_10_clients_fid_lit/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830086,
+    "ast_hash": "5eb5252a5e8cb683876df92392618538",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/commandes_fournisseurs/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830127,
+    "ast_hash": "ba8f8163876f46bb10031884ad8febb5",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/connexion_authentification/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830167,
+    "ast_hash": "5d15520355b2176d9a9b494ae90aa2f6",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/cr_ation_de_r_servation/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.983021,
+    "ast_hash": "94c85644da9b5e1a6938a04c37b17ced",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/d_claration_mouvements_stock/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.983025,
+    "ast_hash": "e5e88281acb92b712496fcbc80adca7a",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/d_tail_d_une_vente/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830296,
+    "ast_hash": "ea2a3ab8ca56d013ff9eb4bfe8448619",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/diteur_de_devis_conversion/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830337,
+    "ast_hash": "c0a9c5974744eb48bc96a79fedfe7d7e",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/enregistrement_d_un_paiement_de_dette/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.983038,
+    "ast_hash": "2defda350c08be994b86ccaa58e325ae",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/fiche_client/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.983042,
+    "ast_hash": "664ed512d26905cd82f098b3c0bff768",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/fiche_et_formulaire_agence/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.983046,
+    "ast_hash": "fd309bc18d9ef689a657079f5846b9d3",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/fiche_formulaire_produit/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830503,
+    "ast_hash": "b74ed9baa01603094f8f696579756542",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/gestion_des_cat_gories/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830544,
+    "ast_hash": "675d2ef345e602d9bf93990a2bab61d2",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/gestion_des_r_servations/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830585,
+    "ast_hash": "c1ca5c60ecb2ad7bf196a7e8826bab90",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/gestion_des_utilisateurs_et_r_les/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830625,
+    "ast_hash": "89b6e6283d6538882ea913833b9b0fc5",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/historique_et_rapport_de_cl_ture/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830666,
+    "ast_hash": "599c05fc8b69dd604faef32bb24cdfbb",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/journal_des_ventes/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830706,
+    "ast_hash": "2b73f5f8d1574f4a6a725ca9a85e337c",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/liste_des_clients/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.983075,
+    "ast_hash": "907552ca3e6e3586f3e03d2ee6144885",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/liste_des_devis/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830792,
+    "ast_hash": "d35a1ff0effce9c0837d037d6cabf247",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/mapping_interfaces_quincaillerie_v3.md": {
+    "mtime": 1796148980.0,
+    "seen": 1796235750.9830832,
+    "ast_hash": "dad8506e7877cda83c289d04f19d15b5",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/mcd_quincaillerie_stitch.md": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830875,
+    "ast_hash": "dc10d3d20c57d50b439909befb399c73",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/nouveau_bon_de_livraison_chantier/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9830918,
+    "ast_hash": "d41ea5ff2ee5a4a2adf0eb9ae433f676",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/param_tres_g_n_raux_d_administration/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.983096,
+    "ast_hash": "369277751363064720816f2e3467d28c",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/pertes_retours/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831002,
+    "ast_hash": "1258a41e09b6bf300ed06f40c767ed8a",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/quincaillerie_pro_benin/DESIGN.md": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831042,
+    "ast_hash": "c975b18f099b4d3f324e82c21d6835d2",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/r_ception_de_commande/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831085,
+    "ast_hash": "18b0267cee1041e634389a3d82f360eb",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/r_pertoire_des_fournisseurs/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831128,
+    "ast_hash": "11c9f27a66f7dd01c769a75c5ffb431f",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/registre_des_d_penses_de_caisse/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.983117,
+    "ast_hash": "75eb161b13700a5221605222f1f044fe",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/remises_en_attente/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831212,
+    "ast_hash": "48c56a49813e0751c3aa13db8a75b801",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/tableau_de_bord_caissier/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.983125,
+    "ast_hash": "967a86b69a009538494b1c00b8e6d88d",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/tableau_de_bord_direction/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831293,
+    "ast_hash": "354a6d71f7c7e6ab769eb6d26f62f442",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/tableau_de_bord_magasinier/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831338,
+    "ast_hash": "45d29a3c152dee5693af88cd318f9dab",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/tailwind.config.js_tokens_th_me.txt": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831378,
+    "ast_hash": "de12fb43b4a7ad88ce05ce214d53653f",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/transferts_inter_agences/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.983142,
+    "ast_hash": "1d11c95bf2d23c298f5e34ec218274ea",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/transferts_inter_agences_suivi_validation/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.983146,
+    "ast_hash": "de12f3899685e13d29c9484cde30c827",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/validation_transfert/code.html": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.98315,
+    "ast_hash": "422fc07499c8e6f6108c06fe88e31fcb",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/acc_s_refus_s_curit/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831545,
+    "ast_hash": "78ff75e96a173adb8b4cadf7b2fbb1a2",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/agences_et_param_tres_de_gestion/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831586,
+    "ast_hash": "1994e4ebdeac4b15d7e5759d6d8808a7",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/aper_u_facture_normalis_e_a4/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831626,
+    "ast_hash": "044198c654b6ebf55c45f11b8dba5113",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/aper_u_re_u_thermique_80mm/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831667,
+    "ast_hash": "9c8e2d319af5160617d8140d675b3701",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/bon_de_commande_fournisseur/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831707,
+    "ast_hash": "feaee0d1db070d0303896d75a4cd2da0",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/bon_de_transfert_inter_agences/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831748,
+    "ast_hash": "e5cd0d1ae0d2cbc5d7610bb3c452c9b8",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/bons_de_livraison_chantier/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831793,
+    "ast_hash": "723b0fa0eb355e6a66ac53c9add2bd1c",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/caisse_nouvelle_vente/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831834,
+    "ast_hash": "c3d8350d62740c05df7ee37396dc7b68",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/catalogue_alertes_stock/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831874,
+    "ast_hash": "2ab9910d419bdbe094195f6df0bc89fa",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/cl_ture_de_caisse_journali_re/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831915,
+    "ast_hash": "5454aedb64495c6fb6662be6fca9206a",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/classement_top_10_clients_fid_lit/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9831955,
+    "ast_hash": "b06dc2338ca72d7a98196a09ba708c03",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/commandes_fournisseurs/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832,
+    "ast_hash": "ea257b0f4912799e4fc9a5e141909a62",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/connexion_authentification/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832041,
+    "ast_hash": "9bfa0be5714a668995eeb89d38a8bb50",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/cr_ation_de_r_servation/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832082,
+    "ast_hash": "c6f6fcf00c2638748a82c414b436d8a9",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/d_claration_mouvements_stock/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832122,
+    "ast_hash": "f0205849240ec810fee0a1bb6ccc44c4",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/d_tail_d_une_vente/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832163,
+    "ast_hash": "f1d496679b297352122cdc9f0c2ec526",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/diteur_de_devis_conversion/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832208,
+    "ast_hash": "3546026e73ca0d6d7d62b953645f860d",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/enregistrement_d_un_paiement_de_dette/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832249,
+    "ast_hash": "58236d0e454ab462fe3d3123ab25902f",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/fiche_client/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832292,
+    "ast_hash": "4b55f885f251ef6191fafd1d8b8e303a",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/fiche_et_formulaire_agence/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832335,
+    "ast_hash": "271a7591fd6c45e5ae358239139be47b",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/fiche_formulaire_produit/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832377,
+    "ast_hash": "4e1c64d3bab665af99274681e797db8d",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/gestion_des_cat_gories/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832418,
+    "ast_hash": "c945c80651268d4c2ff950abbeca09ff",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/gestion_des_r_servations/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832458,
+    "ast_hash": "c694449fef11a7d43752d2a3907e363d",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/gestion_des_utilisateurs_et_r_les/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.98325,
+    "ast_hash": "21f9ac588c7b383d01a4022024bb526e",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/historique_et_rapport_de_cl_ture/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832542,
+    "ast_hash": "e51f402925a887ec455d9ead20f1ec11",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/journal_des_ventes/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832585,
+    "ast_hash": "a2b7b9f1ea52cf39cb4fa72151f2446f",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/liste_des_clients/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832625,
+    "ast_hash": "aed28b24a2818e814fba89dca2743897",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/liste_des_devis/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832666,
+    "ast_hash": "4abbbb81c70309896390e66bb5d79c45",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/nouveau_bon_de_livraison_chantier/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832706,
+    "ast_hash": "13fa7748b4612f67e9166581a1a42821",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/param_tres_g_n_raux_d_administration/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.983275,
+    "ast_hash": "4fb05a570a433737cd6f9a18d4c77cbc",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/pertes_retours/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.983279,
+    "ast_hash": "d75a9428737fe1e8f4e8d84d8adea932",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/r_ception_de_commande/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832833,
+    "ast_hash": "43f93ecf44cde215c640c3cdfbefae40",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/r_pertoire_des_fournisseurs/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832876,
+    "ast_hash": "4d59267e2449e08ad2e36070d9f82f84",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/registre_des_d_penses_de_caisse/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832916,
+    "ast_hash": "502d81be3b8fc493d6309434a05f4763",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/remises_en_attente/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832957,
+    "ast_hash": "e40cec431b6067b5a10cf9ad62ea33a9",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/tableau_de_bord_caissier/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9832997,
+    "ast_hash": "e9455030ace9d2bb57d4371a6acdfe98",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/tableau_de_bord_direction/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.983304,
+    "ast_hash": "8ff4f6756d9f361ac7d2ffc33960c5d3",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/tableau_de_bord_magasinier/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9833083,
+    "ast_hash": "bbb944398e7c354b2a16689f6c36b09a",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/transferts_inter_agences/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9833124,
+    "ast_hash": "0868dd9288503cdeaccf7ce502bc823e",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/transferts_inter_agences_suivi_validation/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9833164,
+    "ast_hash": "9bdf8e310896eaab703700e64ab90f9f",
+    "semantic_hash": ""
+  },
+  "info/stitch_mcd_interface_generator/validation_transfert/screen.png": {
+    "mtime": 1796146190.0,
+    "seen": 1796235750.9833207,
+    "ast_hash": "81924cacc3bec2a0c23462977f207ea5",
     "semantic_hash": ""
   }
 }
