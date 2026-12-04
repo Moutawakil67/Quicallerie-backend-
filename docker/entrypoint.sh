@@ -8,6 +8,7 @@ if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ] && [ ! -f "${DB_DATABASE:-database/
 fi
 
 php artisan migrate --force
+php artisan db:seed --class=PermissionSeeder --force
 php artisan db:seed --class=RoleSeeder --force
 php artisan db:seed --class=RolePermissionSeeder --force
 php artisan app:create-admin --no-interaction

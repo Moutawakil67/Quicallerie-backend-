@@ -1536,9 +1536,9 @@
     "semantic_hash": ""
   },
   "docker/entrypoint.sh": {
-    "mtime": 1796384854.4475489,
-    "seen": 1796384973.0412834,
-    "ast_hash": "f4a75dc4b89b8d035563edec0772339f",
+    "mtime": 1796386068.7835662,
+    "seen": 1796386113.5552638,
+    "ast_hash": "24fd0b040b00f683dbffa898378611ad",
     "semantic_hash": ""
   },
   "public/index.php": {

@@ -11249,3 +11249,18 @@ Stack trace:
 #15 {main}
 "} 
 [2026-12-02 20:15:36] local.WARNING: Envoi email création compte échoué : Connection could not be established with host "mailpit:1025": stream_socket_client(): php_network_getaddresses: getaddrinfo for mailpit failed: Name or service not known  
+[2026-12-04 12:18:17] local.ERROR: The "--show-middleware" option does not exist. {"exception":"[object] (Symfony\\Component\\Console\\Exception\\RuntimeException(code: 0): The \"--show-middleware\" option does not exist. at /home/alao/Bureau/quincallerie/code/back/Quicallerie-backend-/vendor/symfony/console/Input/ArgvInput.php:226)
+[stacktrace]
+#0 /home/alao/Bureau/quincallerie/code/back/Quicallerie-backend-/vendor/symfony/console/Input/ArgvInput.php(155): Symfony\\Component\\Console\\Input\\ArgvInput->addLongOption()
+#1 /home/alao/Bureau/quincallerie/code/back/Quicallerie-backend-/vendor/symfony/console/Input/ArgvInput.php(88): Symfony\\Component\\Console\\Input\\ArgvInput->parseLongOption()
+#2 /home/alao/Bureau/quincallerie/code/back/Quicallerie-backend-/vendor/symfony/console/Input/ArgvInput.php(77): Symfony\\Component\\Console\\Input\\ArgvInput->parseToken()
+#3 /home/alao/Bureau/quincallerie/code/back/Quicallerie-backend-/vendor/symfony/console/Input/Input.php(53): Symfony\\Component\\Console\\Input\\ArgvInput->parse()
+#4 /home/alao/Bureau/quincallerie/code/back/Quicallerie-backend-/vendor/symfony/console/Command/Command.php(295): Symfony\\Component\\Console\\Input\\Input->bind()
+#5 /home/alao/Bureau/quincallerie/code/back/Quicallerie-backend-/vendor/laravel/framework/src/Illuminate/Console/Command.php(182): Symfony\\Component\\Console\\Command\\Command->run()
+#6 /home/alao/Bureau/quincallerie/code/back/Quicallerie-backend-/vendor/symfony/console/Application.php(1127): Illuminate\\Console\\Command->run()
+#7 /home/alao/Bureau/quincallerie/code/back/Quicallerie-backend-/vendor/symfony/console/Application.php(357): Symfony\\Component\\Console\\Application->doRunCommand()
+#8 /home/alao/Bureau/quincallerie/code/back/Quicallerie-backend-/vendor/symfony/console/Application.php(196): Symfony\\Component\\Console\\Application->doRun()
+#9 /home/alao/Bureau/quincallerie/code/back/Quicallerie-backend-/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony\\Component\\Console\\Application->run()
+#10 /home/alao/Bureau/quincallerie/code/back/Quicallerie-backend-/artisan(14): Illuminate\\Foundation\\Console\\Kernel->handle()
+#11 {main}
+"} 
