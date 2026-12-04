@@ -1530,9 +1530,9 @@
     "semantic_hash": ""
   },
   "config/cors.php": {
-    "mtime": 1796236432.5698185,
-    "seen": 1796242755.6725428,
-    "ast_hash": "4e0e38cd10078045a18eca1c1dfbbbb7",
+    "mtime": 1796249122.9791138,
+    "seen": 1796251224.7046797,
+    "ast_hash": "8cbc6d5b536f8986660a60331e583a3e",
     "semantic_hash": ""
   },
   "docker-compose.yml": {
