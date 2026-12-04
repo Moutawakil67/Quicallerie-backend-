@@ -31,7 +31,7 @@ class RoleTest extends TestCase
 
         $this->assertDatabaseHas('agences', ['nom' => 'Cotonou']);
         $this->assertDatabaseHas('categories', ['nom' => 'Ciment']);
-        $this->assertDatabaseHas('users', ['email' => 'admin@example.com']);
-        $this->assertDatabaseHas('users', ['email' => 'caissier@example.com']);
+        $this->assertDatabaseMissing('users', ['email' => 'admin@example.com']);
+        $this->assertDatabaseMissing('users', ['email' => 'caissier@example.com']);
     }
 }
