@@ -167,12 +167,6 @@
     "ast_hash": "eb77af89d184f92ec893eff344c34999",
     "semantic_hash": "eb77af89d184f92ec893eff344c34999"
   },
-  "database/seeders/AdminSeeder.php": {
-    "mtime": 1796234588.150566,
-    "seen": 1796235750.9827895,
-    "ast_hash": "87ca12736894c79c5db4b4140a60a925",
-    "semantic_hash": ""
-  },
   "database/seeders/AgenceSeeder.php": {
     "mtime": 1796234586.3963661,
     "seen": 1796235750.9827943,
@@ -180,9 +174,9 @@
     "semantic_hash": ""
   },
   "database/seeders/DatabaseSeeder.php": {
-    "mtime": 1796234588.9045858,
-    "seen": 1796235750.982803,
-    "ast_hash": "676ced6eb080eae98ffd0a3f3cac42f2",
+    "mtime": 1796383183.52067,
+    "seen": 1796384973.0412526,
+    "ast_hash": "62274013b7e05f5ef8130f43c1355c25",
     "semantic_hash": ""
   },
   "database/seeders/PermissionSeeder.php": {
@@ -906,9 +900,9 @@
     "semantic_hash": ""
   },
   "tests/Feature/RoleTest.php": {
-    "mtime": 1796235455.911268,
-    "seen": 1796235750.9828742,
-    "ast_hash": "876d3648f341acbee9249172232f3d64",
+    "mtime": 1796383188.6185758,
+    "seen": 1796384973.0413532,
+    "ast_hash": "77cd7dbf23790616e96743038c94bf8f",
     "semantic_hash": ""
   },
   "tests/Unit/ScoreFideliteTest.php": {
@@ -1542,15 +1536,33 @@
     "semantic_hash": ""
   },
   "docker/entrypoint.sh": {
-    "mtime": 1796239466.8590832,
-    "seen": 1796242755.6727662,
-    "ast_hash": "28b6934bdef762d8ef0c055af1a3e062",
+    "mtime": 1796384854.4475489,
+    "seen": 1796384973.0412834,
+    "ast_hash": "f4a75dc4b89b8d035563edec0772339f",
     "semantic_hash": ""
   },
   "public/index.php": {
     "mtime": 1796241301.2783601,
     "seen": 1796242755.6727762,
     "ast_hash": "b8c9fa23890ceb246a081eb3ae652da8",
+    "semantic_hash": ""
+  },
+  "app/Console/Commands/CreateAdmin.php": {
+    "mtime": 1796383369.0972192,
+    "seen": 1796384973.0405385,
+    "ast_hash": "174587787a0791c3419e669f4776ad51",
+    "semantic_hash": ""
+  },
+  "config/admin.php": {
+    "mtime": 1796383204.0451732,
+    "seen": 1796384973.0410924,
+    "ast_hash": "66c12ad3d67c5ed1e15a2d94d59ff05a",
+    "semantic_hash": ""
+  },
+  "tests/Feature/CreateAdminCommandTest.php": {
+    "mtime": 1796383376.7944078,
+    "seen": 1796384973.041333,
+    "ast_hash": "ea62914d04aaaf92f8b56b3044b0cd2f",
     "semantic_hash": ""
   }
 }

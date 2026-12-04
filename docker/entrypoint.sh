@@ -9,6 +9,7 @@ fi
 
 php artisan migrate --force
 php artisan db:seed --class=RoleSeeder --force
+php artisan db:seed --class=RolePermissionSeeder --force
 php artisan app:create-admin --no-interaction
 php artisan config:cache
 

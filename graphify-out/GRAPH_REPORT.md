@@ -1,25 +1,25 @@
-# Graph Report - Quicallerie-backend-  (2026-12-02)
+# Graph Report - Quicallerie-backend-  (2026-12-04)
 
 ## Corpus Check
-- 156 files · ~149,745 words
+- 158 files · ~150,136 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 9 file(s) not represented in the graph (top: (none) 4, .example 1, .phar 1)
 
 ## Summary
-- 1358 nodes · 2673 edges · 129 communities (72 shown, 57 thin omitted)
+- 1368 nodes · 2686 edges · 136 communities (72 shown, 64 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 93 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a8349d86`
+- Built from commit: `6590406e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - Installer
-- App\Http\Controllers\Api\AuthController
+- Devis
 - composer.json
-- 2026_11_18_000005_create_users_table.php
+- Illuminate\Support\Facades\Schema
 - Role
 - UtilisateurTest
 - StoreUtilisateurRequest
@@ -27,66 +27,66 @@
 - ReservationService
 - app.php
 - spacing
-- Illuminate\Http\Request
-- Vente
 - Illuminate\Http\JsonResponse
+- Vente
+- App\Http\Controllers\Api\ClientController
 - User
 - ReceptionService.php
 - Illuminate\Http\Resources\Json\JsonResource
 - AgenceController.php
 - DashboardService
 - PdfService
-- HasUuid
+- Client
 - App\Http\Controllers\Controller
 - Illuminate\Foundation\Http\FormRequest
 - MetierException
-- Devis
-- ProduitController.php
+- DevisService
+- Produit
 - UtilisateurController.php
 - Illuminate\Database\Eloquent\Model
 - TransfertStock
 - UserFactory.php
 - borderRadius
-- Illuminate\Http\JsonResponse
+- App\Http\Controllers\Api\CategorieController
 - businessRules
 - Stock
 - JournalActionController.php
 - tokens.json_design_tokens_antigravity.json
 - Illuminate\Http\Request
-- lineHeight
+- Stock
 - Illuminate\Database\Schema\Blueprint
 - receipt
 - fontWeight
 - boxShadow
-- RetourService
+- Commande
 - TestCase
 - Reservation
-- Produit
-- SyncService
+- StockService
 - Agence
 - DevisReservationFournisseurTest
 - brand
-- AgenceTest
+- BonLivraison
 - BonLivraisonController.php
 - Illuminate\Database\Migrations\Migration
 - surface
 - FournisseurController.php
 - AuthTest
+- Remise
 - App\Models\Concerns\FiltreParAgence
-- Retour
 - app
 - UpdateProduitRequest
 - App\Services\PdfService
+- RetourController
 - 2026_12_01_000001_create_categories_and_produits_tables.php
-- Illuminate\Support\Facades\DB
+- 2026_12_01_000005_create_devis_tables.php
 - 2026_12_01_000006_create_reservations_tables.php
 - 2026_12_01_000007_create_ventes_and_lignes_vente_tables.php
 - 2026_12_01_000013_create_depenses_and_clotures_caisse_tables.php
-- StockService
+- CreateAdminCommandTest
 - btp
 - ParametreController.php
-- UtilisateurController
-- Illuminate\Support\Facades\Schema
+- CreateAdmin.php
+- 2026_11_18_000002_create_permissions_table.php
 - 2026_11_18_000004_create_agences_table.php
 - 2026_11_18_000006_create_parametres_table.php
 - 2026_11_18_000007_create_journal_actions_table.php
@@ -97,11 +97,12 @@
 - 2026_12_01_000010_create_transferts_stock_table.php
 - 2026_12_01_000011_create_retours_table.php
 - 2026_12_01_000012_create_mouvements_stock_table.php
+- App\Http\Controllers\Api\VenteController
 - StockService.php
 - accent
 - accentLight
-- TransfertController
-- VenteService
+- StoreProduitRequest
+- UpdateUserRequest
 - JournalAction
 - primary
 - bright
@@ -126,28 +127,32 @@
 - dim
 - paper
 - stamp
-- ReservationService.php
+- 2026_11_21_170249_create_cache_table.php
 - DashboardController
-- tokens.json_design_tokens_antigravity.json
+- default
 - currency
-- normal
+- 2026_12_01_000014_create_bons_livraison_table.php
 - entrypoint.sh
+- 3xl
+- lg
+- sm
+- xl
+- xs
+- md
 
 ## God Nodes (most connected - your core abstractions)
-1. `User` - 101 edges
+1. `User` - 100 edges
 2. `MetierException` - 65 edges
 3. `Vente` - 37 edges
 4. `StockService` - 26 edges
-5. `Agence` - 25 edges
+5. `Agence` - 24 edges
 6. `Installer` - 23 edges
 7. `Client` - 23 edges
 8. `Stock` - 21 edges
 9. `Devis` - 20 edges
-10. `TestCase` - 20 edges
+10. `Produit` - 20 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `{closure#1}()` --references--> `CompteCreeMail`  [EXTRACTED]
-  tests/Feature/UtilisateurTest.php → app/Mail/CompteCreeMail.php
 - `DevisReservationFournisseurTest` --references--> `Client`  [EXTRACTED]
   tests/Feature/DevisReservationFournisseurTest.php → app/Models/Client.php
 - `AgenceTest` --references--> `User`  [EXTRACTED]
@@ -156,11 +161,13 @@
   tests/Feature/CatalogueStockVenteTest.php → app/Models/User.php
 - `ClientCreditRemiseTest` --references--> `User`  [EXTRACTED]
   tests/Feature/ClientCreditRemiseTest.php → app/Models/User.php
+- `DevisReservationFournisseurTest` --references--> `User`  [EXTRACTED]
+  tests/Feature/DevisReservationFournisseurTest.php → app/Models/User.php
 
 ## Import Cycles
 - None detected.
 
-## Communities (129 total, 57 thin omitted)
+## Communities (136 total, 64 thin omitted)
 
 ### Community 0 - "Installer"
 Cohesion: 0.08
@@ -171,12 +178,12 @@ Cohesion: 0.05
 Nodes (40): pestphp/pest-plugin, php-http/discovery, autoload, autoload-dev, psr-4, psr-4, config, allow-plugins (+32 more)
 
 ### Community 4 - "Role"
-Cohesion: 0.06
-Nodes (12): Parametre, Permission, Role, AdminSeeder, AgenceSeeder, CategorieSeeder, DatabaseSeeder, ParametresSeeder (+4 more)
+Cohesion: 0.07
+Nodes (10): Parametre, Permission, AgenceSeeder, CategorieSeeder, DatabaseSeeder, ParametresSeeder, PermissionSeeder, RolePermissionSeeder (+2 more)
 
 ### Community 6 - "StoreUtilisateurRequest"
-Cohesion: 0.21
-Nodes (4): {closure#1}(), StoreUtilisateurRequest, {closure#1}(), UpdateUtilisateurRequest
+Cohesion: 0.14
+Nodes (5): {closure#1}(), StoreUtilisateurRequest, {closure#1}(), UpdateUtilisateurRequest, Role
 
 ### Community 9 - "app.php"
 Cohesion: 0.21
@@ -186,117 +193,109 @@ Nodes (5): CheckPermission, EnsureCompteActif, {closure#1}(), {closure#2}(), {cl
 Cohesion: 0.06
 Nodes (35): type, value, type, value, type, value, type, value (+27 more)
 
-### Community 16 - "Illuminate\Http\Request"
-Cohesion: 0.12
-Nodes (3): DevisController, ReservationController, VenteResource
-
 ### Community 17 - "Vente"
 Cohesion: 0.11
 Nodes (3): Vente, {closure#1}(), {closure#3}()
 
-### Community 18 - "Illuminate\Http\JsonResponse"
-Cohesion: 0.11
-Nodes (4): ClientController, PaiementController, Client, CreditService
-
 ### Community 19 - "User"
-Cohesion: 0.17
-Nodes (3): User, UserPolicy, LivraisonService
+Cohesion: 0.10
+Nodes (3): FiltreParAgence, User, UserPolicy
 
 ### Community 20 - "ReceptionService.php"
-Cohesion: 0.32
-Nodes (3): LigneCommande, {closure#2}(), {closure#3}()
+Cohesion: 0.20
+Nodes (5): LigneCommande, {closure#1}(), {closure#2}(), {closure#3}(), ReceptionService
+
+### Community 21 - "Illuminate\Http\Resources\Json\JsonResource"
+Cohesion: 0.11
+Nodes (3): AuthController, StockResource, UserResource
 
 ### Community 22 - "AgenceController.php"
-Cohesion: 0.11
-Nodes (8): AgenceController, {closure#4}(), {closure#5}(), {closure#6}(), StoreAgenceRequest, UpdateAgenceRequest, AgenceResource, JournalService
+Cohesion: 0.12
+Nodes (7): AgenceController, {closure#4}(), {closure#5}(), {closure#6}(), StoreAgenceRequest, UpdateAgenceRequest, AgenceResource
 
-### Community 25 - "HasUuid"
-Cohesion: 0.20
-Nodes (3): HasUuid, MouvementStock, Paiement
+### Community 25 - "Client"
+Cohesion: 0.14
+Nodes (4): Client, HasUuid, Depense, Paiement
 
 ### Community 26 - "App\Http\Controllers\Controller"
 Cohesion: 0.17
 Nodes (3): DepenseController, SyncController, Controller
 
 ### Community 27 - "Illuminate\Foundation\Http\FormRequest"
-Cohesion: 0.12
-Nodes (4): LoginRequest, StoreUserRequest, StoreVenteRequest, UpdateUserRequest
+Cohesion: 0.16
+Nodes (3): LoginRequest, StoreUserRequest, StoreVenteRequest
 
 ### Community 28 - "MetierException"
-Cohesion: 0.12
-Nodes (10): MetierException, {closure#7}(), {closure#1}(), {closure#1}(), RemiseService, {closure#1}(), {closure#1}(), {closure#2}() (+2 more)
-
-### Community 29 - "Devis"
-Cohesion: 0.16
-Nodes (4): Devis, {closure#1}(), {closure#2}(), DevisService
-
-### Community 30 - "ProduitController.php"
 Cohesion: 0.11
-Nodes (4): {closure#9}(), ProduitController, StoreProduitRequest, ProduitResource
+Nodes (12): MetierException, {closure#1}(), {closure#1}(), NumeroService, {closure#1}(), {closure#2}(), {closure#3}(), {closure#2}() (+4 more)
+
+### Community 29 - "DevisService"
+Cohesion: 0.29
+Nodes (3): {closure#1}(), {closure#2}(), DevisService
+
+### Community 30 - "Produit"
+Cohesion: 0.17
+Nodes (4): {closure#9}(), ProduitController, ProduitResource, Produit
 
 ### Community 31 - "UtilisateurController.php"
-Cohesion: 0.17
-Nodes (7): {closure#4}(), {closure#5}(), {closure#7}(), {closure#8}(), {closure#1}(), {closure#2}(), {closure#3}()
+Cohesion: 0.20
+Nodes (4): {closure#4}(), {closure#5}(), {closure#7}(), {closure#8}()
 
 ### Community 32 - "Illuminate\Database\Eloquent\Model"
-Cohesion: 0.15
-Nodes (4): BonLivraison, LigneDevis, LigneReservation, LigneVente
+Cohesion: 0.14
+Nodes (4): Fournisseur, LigneDevis, LigneReservation, LigneVente
 
 ### Community 33 - "TransfertStock"
 Cohesion: 0.13
-Nodes (4): {closure#3}(), TransfertStock, NumeroService, TransfertService
+Nodes (3): TransfertController, TransfertStock, TransfertService
 
 ### Community 35 - "borderRadius"
-Cohesion: 0.06
-Nodes (43): type, value, type, value, type, value, type, value (+35 more)
+Cohesion: 0.14
+Nodes (15): type, value, type, value, type, value, borderRadius, 2xl (+7 more)
 
 ### Community 37 - "businessRules"
 Cohesion: 0.17
 Nodes (12): businessRules, country, dateFormat, discounts, invoiceStandard, offlineSync, reservationDurationDays, cashierMaxPercent (+4 more)
 
-### Community 38 - "Stock"
-Cohesion: 0.08
-Nodes (5): {closure#6}(), {closure#7}(), Stock, {closure#10}(), {closure#8}()
-
 ### Community 40 - "tokens.json_design_tokens_antigravity.json"
-Cohesion: 0.20
-Nodes (10): mono, sans, description, type, value, description, type, value (+2 more)
+Cohesion: 0.13
+Nodes (14): description, mono, sans, description, type, value, name, description (+6 more)
 
 ### Community 41 - "Illuminate\Http\Request"
-Cohesion: 0.18
-Nodes (3): ClotureController, CommandeController, StockController
+Cohesion: 0.12
+Nodes (5): CommandeController, RemiseController, StockController, UtilisateurController, UtilisateurResource
 
-### Community 42 - "lineHeight"
-Cohesion: 0.20
-Nodes (10): relaxed, snug, tight, type, value, type, value, type (+2 more)
+### Community 42 - "Stock"
+Cohesion: 0.19
+Nodes (3): {closure#6}(), {closure#7}(), Stock
 
 ### Community 44 - "Illuminate\Database\Schema\Blueprint"
-Cohesion: 0.16
-Nodes (8): {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}()
+Cohesion: 0.23
+Nodes (6): {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}()
 
 ### Community 45 - "receipt"
 Cohesion: 0.15
 Nodes (13): description, type, value, receipt, description, type, value, bg (+5 more)
 
 ### Community 46 - "fontWeight"
-Cohesion: 0.15
-Nodes (13): type, value, type, value, bold, extrabold, medium, semibold (+5 more)
+Cohesion: 0.08
+Nodes (27): type, value, type, value, bold, extrabold, medium, normal (+19 more)
 
 ### Community 47 - "boxShadow"
 Cohesion: 0.15
 Nodes (13): boxShadow, card, elevated, modal, thermal, type, value, type (+5 more)
 
 ### Community 49 - "TestCase"
-Cohesion: 0.23
-Nodes (3): RoleTest, TestCase, ScoreFideliteTest
+Cohesion: 0.14
+Nodes (4): AgenceTest, RoleTest, TestCase, ScoreFideliteTest
 
-### Community 51 - "Produit"
-Cohesion: 0.15
-Nodes (3): Produit, ClientCreditRemiseTest, Phase3WorkflowTest
+### Community 52 - "StockService"
+Cohesion: 0.13
+Nodes (7): MouvementStockController, PerteController, {closure#1}(), RetourService, StockService, SyncService, VenteService
 
 ### Community 53 - "Agence"
-Cohesion: 0.18
-Nodes (3): Agence, Category, CatalogueStockVenteTest
+Cohesion: 0.13
+Nodes (4): Agence, Category, CatalogueStockVenteTest, ClientCreditRemiseTest
 
 ### Community 55 - "brand"
 Cohesion: 0.20
@@ -306,25 +305,13 @@ Nodes (10): description, type, value, accentHover, secondary, color, brand, desc
 Cohesion: 0.22
 Nodes (9): surface, description, type, value, description, type, value, container (+1 more)
 
-### Community 62 - "App\Models\Concerns\FiltreParAgence"
-Cohesion: 0.14
-Nodes (4): Commande, FiltreParAgence, Depense, Remise
-
 ### Community 64 - "app"
 Cohesion: 0.12
 Nodes (16): build, container_name, env_file, environment, ports, volumes, APP_SEED, build (+8 more)
 
 ### Community 66 - "App\Services\PdfService"
-Cohesion: 0.19
-Nodes (3): ClotureCaisse, {closure#1}(), ClotureService
-
-### Community 69 - "Illuminate\Support\Facades\DB"
 Cohesion: 0.17
-Nodes (3): {closure#1}(), {closure#2}(), {closure#1}()
-
-### Community 73 - "StockService"
-Cohesion: 0.28
-Nodes (3): MouvementStockController, ReceptionService, StockService
+Nodes (3): ClotureController, ClotureCaisse, ClotureService
 
 ### Community 74 - "btp"
 Cohesion: 0.40
@@ -335,8 +322,8 @@ Cohesion: 0.32
 Nodes (3): {closure#1}(), {closure#2}(), ParametreController
 
 ### Community 89 - "StockService.php"
-Cohesion: 0.46
-Nodes (5): {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}()
+Cohesion: 0.39
+Nodes (6): {closure#7}(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}()
 
 ### Community 90 - "accent"
 Cohesion: 0.50
@@ -438,35 +425,55 @@ Nodes (4): description, type, value, paper
 Cohesion: 0.50
 Nodes (4): stamp, description, type, value
 
-### Community 124 - "tokens.json_design_tokens_antigravity.json"
-Cohesion: 0.40
-Nodes (4): description, name, $schema, version
+### Community 124 - "default"
+Cohesion: 0.50
+Nodes (5): default, description, type, value, default
 
 ### Community 125 - "currency"
 Cohesion: 0.40
 Nodes (5): currency, code, format, symbol, thousandSeparator
 
-### Community 126 - "normal"
+### Community 129 - "3xl"
 Cohesion: 0.67
-Nodes (4): normal, normal, type, value
+Nodes (4): type, value, 3xl, 3xl
+
+### Community 130 - "lg"
+Cohesion: 0.67
+Nodes (4): lg, lg, type, value
+
+### Community 131 - "sm"
+Cohesion: 0.67
+Nodes (4): sm, sm, type, value
+
+### Community 132 - "xl"
+Cohesion: 0.67
+Nodes (4): xl, xl, type, value
+
+### Community 133 - "xs"
+Cohesion: 0.67
+Nodes (4): xs, xs, type, value
+
+### Community 134 - "md"
+Cohesion: 0.67
+Nodes (3): md, type, value
 
 ## Knowledge Gaps
-- **57 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **64 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `User` connect `User` to `App\Http\Controllers\Api\AuthController`, `Role`, `StoreUtilisateurRequest`, `App\Models\User`, `Vente`, `ReceptionService.php`, `DashboardService`, `PdfService`, `MetierException`, `Devis`, `UtilisateurController.php`, `TransfertStock`, `UserFactory.php`, `Stock`, `TestCase`, `Produit`, `SyncService`, `Agence`, `DevisReservationFournisseurTest`, `AgenceTest`, `App\Models\Concerns\FiltreParAgence`, `Retour`, `App\Services\PdfService`, `Illuminate\Database\Eloquent\Builder`, `ReservationService.php`?**
-  _High betweenness centrality (0.111) - this node is a cross-community bridge._
+- **Why does `User` connect `User` to `Role`, `StoreUtilisateurRequest`, `App\Models\User`, `ReservationService`, `Vente`, `ReceptionService.php`, `Illuminate\Http\Resources\Json\JsonResource`, `DashboardService`, `PdfService`, `Client`, `MetierException`, `DevisService`, `Illuminate\Database\Eloquent\Model`, `TransfertStock`, `UserFactory.php`, `Stock`, `TestCase`, `StockService`, `Agence`, `DevisReservationFournisseurTest`, `BonLivraison`, `Remise`, `App\Models\Concerns\FiltreParAgence`, `App\Services\PdfService`?**
+  _High betweenness centrality (0.093) - this node is a cross-community bridge._
 - **Should `Installer` be split into smaller, more focused modules?**
   _Cohesion score 0.08116883116883117 - nodes in this community are weakly interconnected._
-- **Why does `Agence` connect `Agence` to `Illuminate\Database\Eloquent\Model`, `UserFactory.php`, `Role`, `TestCase`, `Produit`, `AgenceController.php`, `DevisReservationFournisseurTest`, `AgenceTest`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+- **Why does `color` connect `brand` to `tokens.json_design_tokens_antigravity.json`, `btp`, `surface`, `receipt`?**
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._
 - **Should `composer.json` be split into smaller, more focused modules?**
   _Cohesion score 0.04878048780487805 - nodes in this community are weakly interconnected._
-- **Why does `Vente` connect `Vente` to `Illuminate\Database\Eloquent\Model`, `App\Services\PdfService`, `Stock`, `Illuminate\Http\Request`, `TestCase`, `Illuminate\Http\JsonResponse`, `User`, `SyncService`, `App\Http\Controllers\Api\VenteController`, `HasUuid`, `ReservationService.php`, `MetierException`, `Devis`, `App\Models\Concerns\FiltreParAgence`?**
-  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+- **Why does `MetierException` connect `MetierException` to `StockService.php`, `App\Services\PdfService`, `ReservationService`, `Illuminate\Http\Request`, `app.php`, `api.php`, `Vente`, `User`, `StockService`, `ReceptionService.php`, `Client`, `BonLivraison`, `PdfService`, `App\Http\Controllers\Controller`, `App\Http\Controllers\Api\MouvementStockController`, `DevisService`, `Remise`?**
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Should `Role` be split into smaller, more focused modules?**
-  _Cohesion score 0.05851063829787234 - nodes in this community are weakly interconnected._
-- **Should `spacing` be split into smaller, more focused modules?**
-  _Cohesion score 0.05714285714285714 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
+- **Should `StoreUtilisateurRequest` be split into smaller, more focused modules?**
+  _Cohesion score 0.1437908496732026 - nodes in this community are weakly interconnected._
